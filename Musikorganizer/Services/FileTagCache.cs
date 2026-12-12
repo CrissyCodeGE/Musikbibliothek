@@ -50,7 +50,7 @@ public sealed class FileTagCache
     {
         lock (_lock)
         {
-            if (_items.TryGetValue(file.FullName, out var cached) &&
+            if (_items.TryGetValue(file.FullName, out var cached) && cached.Version == FileTrackInfo.CurrentVersion &&
                 cached.WriteTicks == AudioFiles.SafeTicks(file) && cached.Size == AudioFiles.SafeLength(file))
                 return cached;
         }

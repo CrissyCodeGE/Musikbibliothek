@@ -136,12 +136,12 @@ Der Musikorganizer versteht diese Schreibweisen:
 | Steht im Kommentar | wird zu |
 |---|---|
 | `124 - 8A - 6` | BPM 124 · Key 8A · Energy 6 |
-| `8A - Energy 6 - tolles Intro` | Key 8A · Energy 6 · Kommentar „tolles Intro“ |
+| `8A - Energy 6 - tolles Intro` | Key 8A · Energy 6 |
 | `Am - 6` | Key 8A (Am wird in Camelot umgerechnet) · Energy 6 |
 
 Außerdem liest er die üblichen Tag-Felder: **BPM** (TBPM/BPM), **Tonart** (TKEY/INITIALKEY), **EnergyLevel**, die
 **Gruppierung** sowie Jahr, Titel, Interpret, Album, Genre und Dauer (z. B. von **bpm-tunes**).
-In der Spalte **Kommentar** steht danach nur noch deine eigene Notiz, ohne den Mixed-In-Key-Teil.
+In der Spalte **Kommentar** steht der **vollständige Text**, so wie Mixed In Key ihn geschrieben hat, z. B. `124 - 8A - 6`.
 
 **BPM, Key und Energy sind schreibgeschützt.** Sie stehen immer genau so da, wie Mixed In Key bzw. die Datei sie
 liefert, und lassen sich im Programm nicht verändern. Soll ein Wert anders sein, analysiert man den Titel
@@ -165,7 +165,7 @@ Programm **nur in seinen eigenen Daten**, die Musikdatei bleibt unverändert.
 | **Key-Übergang** | ✓ passt / ✗ passt nicht zum vorherigen Titel (nur in eigenen Playlists) |
 | **Energy** | Energie 1–10 von Mixed In Key |
 | **Δ Energy** | Energie-Sprung zum vorherigen Titel (nur in eigenen Playlists) |
-| **Kommentar, Album, Pfad** | Notiz, Album, Speicherort der Datei |
+| **Kommentar, Album, Pfad** | vollständiger Kommentar (z. B. `124 - 8A - 6`), Album, Speicherort der Datei |
 
 **Sortieren:** Ein Klick auf die Spaltenüberschrift sortiert aufsteigend, ein zweiter absteigend. Ein Pfeil zeigt die
 Richtung. Leere Werte stehen immer unten. Keys werden musikalisch sortiert (1A, 1B, 2A …), nicht alphabetisch.

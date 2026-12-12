@@ -66,8 +66,8 @@ public static class ITunesLibraryReader
 
             var xmlEnergy = mikComment.Energy ?? mikGrouping.Energy ?? MetadataParser.ExtractEnergy(comment, grouping);
 
-            // Kommentar-Spalte: nur das, was nach dem Mixed-In-Key-Teil steht
-            var cleanComment = mikComment.Found ? mikComment.Rest : MetadataParser.CleanComment(comment);
+            // Kommentar-Spalte: der vollständige Text, so wie Mixed In Key ihn geschrieben hat (z. B. "124 - 8A - 6")
+            var cleanComment = MetadataParser.OneLine(comment);
             var year = GetLong(d, "Year");
 
             var t = new Track

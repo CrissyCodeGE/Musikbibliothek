@@ -90,6 +90,7 @@ public static partial class AudioFiles
         var info = new FileTrackInfo
         {
             Path = file.FullName,
+            Version = FileTrackInfo.CurrentVersion,
             WriteTicks = SafeTicks(file),
             Size = SafeLength(file),
         };
@@ -158,7 +159,7 @@ public static partial class AudioFiles
 
         int? fieldEnergy = int.TryParse(energyField, out var fe) && fe is >= 1 and <= 10 ? fe : null;
         info.Energy = mikComment.Energy ?? mikGrouping.Energy ?? fieldEnergy ?? MetadataParser.ExtractEnergy(comment, grouping);
-        info.Comment = mikComment.Found ? mikComment.Rest : MetadataParser.CleanComment(comment);
+        info.Comment = MetadataParser.OneLine(comment); // vollständiger Text, z. B. "124 - 8A - 6"
 
         if (info.Title.Length == 0 || info.Artist.Length == 0)
         {

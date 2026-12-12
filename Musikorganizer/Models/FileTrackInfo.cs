@@ -20,5 +20,9 @@ public sealed class FileTrackInfo
 
     /// <summary>Änderungszeit und Größe der Datei beim Lesen – ändert sich eins, wird neu gelesen.</summary>
     public long WriteTicks { get; set; }
+
+    /// <summary>Stand des Leseverfahrens. Ändert es sich, werden gemerkte Angaben neu gelesen.</summary>
+    public int Version { get; set; }
+    public const int CurrentVersion = 2; // 2: Kommentar vollständig statt ohne Mixed-In-Key-Teil
     public long Size { get; set; }
 }

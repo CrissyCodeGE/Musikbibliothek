@@ -58,7 +58,7 @@ Das Programm liest daraus automatisch:
 | BPM | BPM-Feld aus iTunes (sonst aus dem Kommentar) |
 | Key | Camelot aus dem Kommentar (`Am` wird automatisch zu `8A`) |
 | Energy | Zahl 1–10 aus dem Kommentar (auch `Energy 6` wird erkannt) |
-| Kommentar | was **nach** dem Mixed-In-Key-Teil steht, also deine eigene Notiz |
+| Kommentar | der **vollständige** Text von Mixed In Key, z. B. `124 - 8A - 6` |
 | Jahr, Titel, Interpret, Dauer | aus iTunes (z. B. von bpm-tunes gepflegt) |
 
 **BPM, Key und Energy sind schreibgeschützt.** Sie kommen immer genau so, wie Mixed In Key sie in die Datei

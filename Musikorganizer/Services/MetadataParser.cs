@@ -126,6 +126,10 @@ public static partial class MetadataParser
     /// Entfernt den Mixed-In-Key-Teil ("8A - Energy 6 - ") aus dem Kommentar,
     /// damit die Kommentar-Spalte nur echte Notizen zeigt.
     /// </summary>
+    /// <summary>Kommentar in eine Zeile bringen (Zeilenumbrüche → Leerzeichen).</summary>
+    public static string OneLine(string? text)
+        => string.Join(' ', (text ?? "").Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+
     public static string CleanComment(string? comment)
     {
         if (string.IsNullOrWhiteSpace(comment)) return "";
