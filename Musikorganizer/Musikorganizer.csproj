@@ -18,6 +18,8 @@
   <ItemGroup>
     <!-- Camelot-Rad (Bild) – fest im Programm eingebaut -->
     <Resource Include="Assets\camelot-wheel.jpg" />
+    <!-- Hilfe-Texte (F1) -->
+    <Resource Include="Assets\Hilfe.txt" />
   </ItemGroup>
 
   <ItemGroup>

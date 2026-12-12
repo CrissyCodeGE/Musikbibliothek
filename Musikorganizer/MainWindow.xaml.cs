@@ -56,6 +56,7 @@ public partial class MainWindow : Window
         DarkTitleBar.Apply(this);
 
         _data = _store.Load(out _startupWarning);
+        if (_data.LightTheme) App.SetTheme(true);
         _tagCache = new FileTagCache(_store.Folder, App.Log);
         ApplyWindowPlacement();
         ApplyZoom(_data.Zoom, announce: false);
@@ -98,6 +99,8 @@ public partial class MainWindow : Window
         ShuffleToggle.IsChecked = _data.Shuffle;
         CommentColumn.IsReadOnly = !_data.AllowCommentEdit;
         ApplyColumnVisibility();
+        UpdateThemeButton();
+        SelectDevice(_data.OutputDevice, restart: false);
         _queue.SetShuffle(_data.Shuffle);
 
         _initializing = false;
@@ -450,14 +453,14 @@ public partial class MainWindow : Window
             case ITunesPlaylist p:
                 ViewTitle.Text = p.Name;
                 ViewTitle.ToolTip = null;
-                SetBadge("\uE72E", "iTunes · nur lesen", "#3A3D41", "#C9C0B2");
+                SetBadge("\uE72E", "iTunes · nur lesen", "BadgeNeutralBg", "BadgeNeutralText");
                 break;
             case FolderNode f:
                 ViewTitle.Text = f.Name;
                 ViewTitle.ToolTip = f.Path.Length > 0 ? f.Path : null;
                 if (f.IsBrowsable)
                     SetBadge(f.Path.StartsWith(@"\\") || f.Kind == FolderKind.Network ? "\uE8CE" : "\uE8B7",
-                        (f.IncludeSubfolders ? "Ordner mit Unterordnern" : "Ordner") + " · nur lesen", "#3A3D41", "#C9C0B2");
+                        (f.IncludeSubfolders ? "Ordner mit Unterordnern" : "Ordner") + " · nur lesen", "BadgeNeutralBg", "BadgeNeutralText");
                 else
                     ViewBadge.Visibility = Visibility.Collapsed;
                 break;
@@ -466,11 +469,11 @@ public partial class MainWindow : Window
                 ViewTitle.ToolTip = null;
                 var reason = LockReason(item);
                 if (item.IsFolder)
-                    SetBadge("\uE8B7", reason == null ? "Ordner · alle Titel darin" : "Ordner · " + reason, "#3A3D41", "#C9C0B2");
+                    SetBadge("\uE8B7", reason == null ? "Ordner · alle Titel darin" : "Ordner · " + reason, "BadgeNeutralBg", "BadgeNeutralText");
                 else if (reason != null)
-                    SetBadge("\uE72E", reason, "#4A3A22", "#F2C27A");
+                    SetBadge("\uE72E", reason, "BadgeWarnBg", "BadgeWarnText");
                 else
-                    SetBadge("\uE70F", "Set-Playlist · bearbeitbar", "#34473C", "#A9D1B6");
+                    SetBadge("\uE70F", "Set-Playlist · bearbeitbar", "BadgeOkBg", "BadgeOkText");
                 break;
             default:
                 ViewTitle.Text = _library == null ? "Willkommen" : "";
@@ -486,13 +489,16 @@ public partial class MainWindow : Window
         {
             case OwnItem { IsFolder: false } pl:
                 ExportButton.Visibility = Visibility.Visible;
-                ExportButtonText.Text = "Als M3U8 exportieren …";
                 ExportButton.IsEnabled = pl.Entries.Count > 0;
                 break;
             case OwnItem { IsFolder: true } folder:
                 ExportButton.Visibility = Visibility.Visible;
-                ExportButtonText.Text = "Ordner als M3U8 exportieren …";
                 ExportButton.IsEnabled = AllPlaylists(folder.Children).Any();
+                break;
+            case ITunesPlaylist or FolderNode { IsBrowsable: true }:
+                // auch iTunes-Playlists und Ordner auf dem PC lassen sich exportieren (es wird nur gelesen)
+                ExportButton.Visibility = Visibility.Visible;
+                ExportButton.IsEnabled = _rows.Count > 0;
                 break;
             default:
                 ExportButton.Visibility = Visibility.Collapsed;
@@ -564,12 +570,12 @@ public partial class MainWindow : Window
     private void SetBadge(string glyph, string text, string bg, string fg)
     {
         ViewBadge.Visibility = Visibility.Visible;
-        ViewBadge.Background = (Brush)new BrushConverter().ConvertFromString(bg)!;
-        var fore = (Brush)new BrushConverter().ConvertFromString(fg)!;
+        // Farben als Verweis: wechseln beim Umschalten zwischen hell und dunkel automatisch mit
+        ViewBadge.SetResourceReference(Border.BackgroundProperty, bg);
         ViewBadgeIcon.Text = glyph;
-        ViewBadgeIcon.Foreground = fore;
+        ViewBadgeIcon.SetResourceReference(TextBlock.ForegroundProperty, fg);
         ViewBadgeText.Text = text;
-        ViewBadgeText.Foreground = fore;
+        ViewBadgeText.SetResourceReference(TextBlock.ForegroundProperty, fg);
     }
 
     private void UpdateStatus()
@@ -864,6 +870,11 @@ public partial class MainWindow : Window
             menu.Items.Add(item.IsFolder
                 ? MakeItem("Ordner als M3U8 exportieren …", () => ExportFolder(item), AllPlaylists(item.Children).Any(), "\uEDE1")
                 : MakeItem("Als M3U8 exportieren …", () => ExportPlaylist(item), item.Entries.Count > 0, "\uEDE1"));
+            menu.Items.Add(MakeItem("Als CSV-Tabelle exportieren …", () =>
+            {
+                if (!ReferenceEquals(_currentSource, item)) item.IsSelected = true; // zeigt die Liste mit allen Übergängen
+                ExportCurrentCsv();
+            }, item.IsFolder ? AllPlaylists(item.Children).Any() : item.Entries.Count > 0, "\uE9F9"));
 
             menu.Items.Add(new Separator());
             menu.Items.Add(MakeItem("Löschen …", () => Delete(item), editable, "\uE74D"));
@@ -963,6 +974,7 @@ public partial class MainWindow : Window
 
         menu.Items.Add(new Separator());
         menu.Items.Add(MakeItem("Im Explorer anzeigen", () => ShowInExplorer(rows[0].Track), rows[0].Track.FilePath.Length > 0, "\uE838"));
+        menu.Items.Add(MakeItem("Liste als CSV-Tabelle speichern …", ExportCurrentCsv, true, "\uE9F9"));
 
         // Kommentar-Bearbeitung: ab Werk aus (BPM, Key und Energy sind immer schreibgeschützt)
         menu.Items.Add(new Separator());
@@ -1308,12 +1320,12 @@ public partial class MainWindow : Window
         else if (bigEnergy > 0)
         {
             SetEnergyJumpText.Text = bigEnergy == 1 ? $"⚠ 1 Energy-Sprung über {maxEnergy}" : $"⚠ {bigEnergy} Energy-Sprünge über {maxEnergy}";
-            SetEnergyJumpText.Foreground = (Brush)FindResource("JumpText");
+            SetEnergyJumpText.SetResourceReference(TextBlock.ForegroundProperty, "JumpText");
         }
         else
         {
             SetEnergyJumpText.Text = $"✓ keine Energy-Sprünge über {maxEnergy}";
-            SetEnergyJumpText.Foreground = (Brush)FindResource("AccentBrush");
+            SetEnergyJumpText.SetResourceReference(TextBlock.ForegroundProperty, "AccentBrush");
         }
 
         if (sorted || _rows.Count < 2)
@@ -1323,12 +1335,12 @@ public partial class MainWindow : Window
         else if (keyMismatches > 0)
         {
             SetKeyText.Text = keyMismatches == 1 ? "⚠ 1 Key passt nicht" : $"⚠ {keyMismatches} Keys passen nicht";
-            SetKeyText.Foreground = (Brush)FindResource("JumpText");
+            SetKeyText.SetResourceReference(TextBlock.ForegroundProperty, "JumpText");
         }
         else
         {
             SetKeyText.Text = "✓ alle Keys passen";
-            SetKeyText.Foreground = (Brush)FindResource("AccentBrush");
+            SetKeyText.SetResourceReference(TextBlock.ForegroundProperty, "AccentBrush");
         }
 
         if (sorted)
@@ -1338,12 +1350,12 @@ public partial class MainWindow : Window
         else if (big > 0)
         {
             SetJumpText.Text = big == 1 ? $"⚠ 1 BPM-Sprung über {max}" : $"⚠ {big} BPM-Sprünge über {max}";
-            SetJumpText.Foreground = (Brush)FindResource("JumpText");
+            SetJumpText.SetResourceReference(TextBlock.ForegroundProperty, "JumpText");
         }
         else
         {
             SetJumpText.Text = _rows.Count > 1 ? $"✓ keine BPM-Sprünge über {max}" : "";
-            SetJumpText.Foreground = (Brush)FindResource("AccentBrush");
+            SetJumpText.SetResourceReference(TextBlock.ForegroundProperty, "AccentBrush");
         }
         return big;
     }
@@ -1424,7 +1436,7 @@ public partial class MainWindow : Window
             SetRemainingText.Text = $"Bis zum Set-Ende noch {Rest(setMs)}" +
                                     (restBufMs > 0 ? $"   ·   bis Mindest-Puffer {Rest(minTotalMs)}" : "") +
                                     $"   ·   bis voller Puffer {Rest(totalMs)}";
-            SetRemainingText.Foreground = (Brush)FindResource("TextBrush");
+            SetRemainingText.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
         }
         else if (played < minTotalMs)
         {
@@ -1432,14 +1444,14 @@ public partial class MainWindow : Window
             key = "OrangeBrush";
             SetRemainingText.Text = $"Set erreicht – Mindest-Puffer fehlt noch {Rest(minTotalMs)}" +
                                     (restBufMs > 0 ? $"   ·   bis voller Puffer {Rest(totalMs)}" : "");
-            SetRemainingText.Foreground = (Brush)FindResource("OrangeBrush");
+            SetRemainingText.SetResourceReference(TextBlock.ForegroundProperty, "OrangeBrush");
         }
         else if (played < totalMs)
         {
             // Stufe 3: Mindest-Puffer da, voller Puffer noch nicht
             key = "FolderBrush";
             SetRemainingText.Text = $"✓ Mindest-Puffer erreicht.   Bis zum vollen Puffer noch {Rest(totalMs)}";
-            SetRemainingText.Foreground = (Brush)FindResource("FolderBrush");
+            SetRemainingText.SetResourceReference(TextBlock.ForegroundProperty, "FolderBrush");
         }
         else
         {
@@ -1448,9 +1460,9 @@ public partial class MainWindow : Window
             SetRemainingText.Text = played == totalMs
                 ? "✓ Set und Puffer sind voll."
                 : $"✓ Set und Puffer sind voll  (+{FormatHm(played - totalMs)} darüber).";
-            SetRemainingText.Foreground = (Brush)FindResource("AccentBrush");
+            SetRemainingText.SetResourceReference(TextBlock.ForegroundProperty, "AccentBrush");
         }
-        SetFill.Background = (Brush)FindResource(key);
+        SetFill.SetResourceReference(Border.BackgroundProperty, key);
         SetAverageText.Text = avg > 0 ? $"Ø Titellänge {Track.FormatDuration((long)avg)}" : "";
     }
 
@@ -1630,10 +1642,55 @@ public partial class MainWindow : Window
     // Export als .m3u8 (für den eigenen DJ-Player oder Rekordbox)
     // =====================================================================
 
+    /// <summary>Knopf „Exportieren …“: M3U8 (für DJ-Player/Rekordbox) oder CSV-Tabelle (zum Auswerten).</summary>
     private void Export_Click(object sender, RoutedEventArgs e)
     {
-        if (_currentSource is OwnItem { IsFolder: false } pl) ExportPlaylist(pl);
-        else if (_currentSource is OwnItem { IsFolder: true } folder) ExportFolder(folder);
+        var menu = new ContextMenu { PlacementTarget = ExportButton, Placement = PlacementMode.Bottom };
+        switch (_currentSource)
+        {
+            case OwnItem { IsFolder: false } pl:
+                menu.Items.Add(MakeItem("Als M3U8-Playlist (DJ-Player, Rekordbox) …", () => ExportPlaylist(pl), pl.Entries.Count > 0, "\uEDE1"));
+                break;
+            case OwnItem { IsFolder: true } folder:
+                menu.Items.Add(MakeItem("Ordner als M3U8-Playlists (DJ-Player, Rekordbox) …", () => ExportFolder(folder), AllPlaylists(folder.Children).Any(), "\uEDE1"));
+                break;
+            default:
+                menu.Items.Add(MakeItem("Als M3U8-Playlist (DJ-Player, Rekordbox) …", ExportCurrentM3u8, _rows.Count > 0, "\uEDE1"));
+                break;
+        }
+        menu.Items.Add(MakeItem("Als CSV-Tabelle (Excel & Co.) …", ExportCurrentCsv, _rows.Count > 0, "\uE9F9"));
+        menu.IsOpen = true;
+    }
+
+    /// <summary>Angezeigte Liste (iTunes-Playlist, Ordner auf dem PC …) als M3U8 – in der ursprünglichen Reihenfolge.</summary>
+    private void ExportCurrentM3u8()
+    {
+        var tracks = _rows.OrderBy(r => r.Nr).Select(r => r.Track).ToList();
+        if (tracks.Count == 0) return;
+        var name = string.IsNullOrWhiteSpace(ViewTitle.Text) ? "Playlist" : ViewTitle.Text;
+        var dlg = new SaveFileDialog
+        {
+            Title = $"„{name}“ als M3U8 speichern",
+            Filter = "M3U8-Playlist (*.m3u8)|*.m3u8",
+            DefaultExt = ".m3u8",
+            AddExtension = true,
+            OverwritePrompt = true,
+            FileName = M3uExporter.SafeFileName(name) + ".m3u8",
+            InitialDirectory = DefaultExportFolder(),
+        };
+        if (dlg.ShowDialog(this) != true) return;
+        try
+        {
+            var result = M3uExporter.Write(dlg.FileName, name, tracks);
+            _data.LastExportFolder = Path.GetDirectoryName(dlg.FileName);
+            Save();
+            ReportExport($"„{name}“ exportiert: {result.Written} Titel", result.Missing, dlg.FileName);
+        }
+        catch (Exception ex)
+        {
+            App.Log(ex);
+            MessageBox.Show(this, "Export hat nicht geklappt:\n" + ex.Message, "Export", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
     }
 
     private string DefaultExportFolder()
@@ -1777,6 +1834,7 @@ public partial class MainWindow : Window
                 _player.Play(t.FilePath);
                 SetPlaying(t);
                 if (skipped > 0) ShowMessage($"{skipped} Titel übersprungen (Datei fehlt oder ist defekt).");
+                if (_player.Notice != null) ShowMessage(_player.Notice);
                 return;
             }
             catch (Exception ex)
@@ -1923,6 +1981,13 @@ public partial class MainWindow : Window
                 case Key.F: SearchBox.Focus(); SearchBox.SelectAll(); e.Handled = true; return;
                 case Key.K: ToggleWheel(); e.Handled = true; return;
             }
+        }
+
+        if (e.Key == Key.F1)
+        {
+            HelpWindow.Show(this);
+            e.Handled = true;
+            return;
         }
 
         // Leertaste = Play/Pause, außer beim Schreiben in einem Textfeld

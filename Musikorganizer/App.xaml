@@ -5,7 +5,8 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <!-- Dunkles Design: Anthrazit + Creme -->
+                <!-- Farben: dunkel (Anthrazit + Creme) oder hell – wird beim Umschalten ausgetauscht -->
+                <ResourceDictionary Source="Themes/Dark.xaml"/>
                 <ResourceDictionary Source="Theme.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>

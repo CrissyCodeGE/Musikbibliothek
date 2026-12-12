@@ -4,7 +4,10 @@ using System.Windows.Interop;
 
 namespace Musikorganizer.Views;
 
-/// <summary>Färbt die Windows-Titelleiste dunkel (Windows 10 ab 20H1, Windows 11 mit Anthrazit/Creme).</summary>
+/// <summary>
+/// Färbt die Windows-Titelleiste passend zum Design: dunkel (Anthrazit/Creme) oder hell
+/// (Windows 10 ab 20H1, genaue Farben ab Windows 11).
+/// </summary>
 public static class DarkTitleBar
 {
     [DllImport("dwmapi.dll")]
@@ -15,27 +18,29 @@ public static class DarkTitleBar
     private const int DWMWA_CAPTION_COLOR = 35;
     private const int DWMWA_TEXT_COLOR = 36;
 
-    public static void Apply(Window window)
-    {
-        window.SourceInitialized += (_, _) =>
-        {
-            try
-            {
-                var hwnd = new WindowInteropHelper(window).Handle;
-                int on = 1;
-                if (DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, ref on, sizeof(int)) != 0)
-                    DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE_OLD, ref on, sizeof(int));
+    public static void Apply(Window window) => window.SourceInitialized += (_, _) => Update(window);
 
-                // Nur Windows 11: exakte Farben (Format 0x00BBGGRR)
-                int caption = 0x002B2826; // #26282B Anthrazit
-                int text = 0x00DDEBF3;    // #F3EBDD Creme
-                DwmSetWindowAttribute(hwnd, DWMWA_CAPTION_COLOR, ref caption, sizeof(int));
-                DwmSetWindowAttribute(hwnd, DWMWA_TEXT_COLOR, ref text, sizeof(int));
-            }
-            catch
-            {
-                // ältere Windows-Versionen: dann bleibt die Titelleiste eben hell
-            }
-        };
+    /// <summary>Titelleiste an das aktuelle Design anpassen (auch nach dem Umschalten).</summary>
+    public static void Update(Window window)
+    {
+        try
+        {
+            var hwnd = new WindowInteropHelper(window).Handle;
+            if (hwnd == IntPtr.Zero) return;
+            bool light = App.IsLight;
+            int dark = light ? 0 : 1;
+            if (DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, ref dark, sizeof(int)) != 0)
+                DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE_OLD, ref dark, sizeof(int));
+
+            // Nur Windows 11: exakte Farben (Format 0x00BBGGRR)
+            int caption = light ? 0x00ECF1F4 : 0x002B2826; // #F4F1EC Cremeweiß / #26282B Anthrazit
+            int text = light ? 0x0024272A : 0x00DDEBF3;    // #2A2724 Dunkel / #F3EBDD Creme
+            DwmSetWindowAttribute(hwnd, DWMWA_CAPTION_COLOR, ref caption, sizeof(int));
+            DwmSetWindowAttribute(hwnd, DWMWA_TEXT_COLOR, ref text, sizeof(int));
+        }
+        catch
+        {
+            // ältere Windows-Versionen: dann bleibt die Titelleiste, wie Windows sie zeichnet
+        }
     }
 }

@@ -6,7 +6,7 @@
         Width="1400" Height="820" MinWidth="980" MinHeight="520"
         WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI" FontSize="13"
-        Background="{StaticResource WindowBg}" Foreground="{StaticResource TextBrush}"
+        Background="{DynamicResource WindowBg}" Foreground="{DynamicResource TextBrush}"
         Loaded="Window_Loaded" Closing="Window_Closing">
 
     <Window.Resources>
@@ -26,8 +26,8 @@
             </Setter>
             <Style.Triggers>
                 <Trigger Property="IsSelected" Value="True">
-                    <Setter Property="Background" Value="{StaticResource SelectionBg}"/>
-                    <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                    <Setter Property="Background" Value="{DynamicResource SelectionBg}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                 </Trigger>
             </Style.Triggers>
         </Style>
@@ -40,8 +40,8 @@
                         <Condition Binding="{Binding Track.BpmOutOfRange}" Value="True"/>
                         <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="False"/>
                     </MultiDataTrigger.Conditions>
-                    <Setter Property="Background" Value="{StaticResource WarnCellBg}"/>
-                    <Setter Property="Foreground" Value="{StaticResource WarnCellText}"/>
+                    <Setter Property="Background" Value="{DynamicResource WarnCellBg}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource WarnCellText}"/>
                     <Setter Property="FontWeight" Value="SemiBold"/>
                 </MultiDataTrigger>
             </Style.Triggers>
@@ -51,17 +51,17 @@
         <!-- BPM-Sprung: rot, wenn größer als erlaubt -->
         <Style x:Key="JumpCell" TargetType="DataGridCell" BasedOn="{StaticResource GridCell}">
             <Setter Property="ToolTip" Value="{Binding JumpHint}"/>
-            <Setter Property="Foreground" Value="{StaticResource MutedText}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedText}"/>
             <Style.Triggers>
                 <MultiDataTrigger>
                     <MultiDataTrigger.Conditions>
                         <Condition Binding="{Binding IsBigJump}" Value="True"/>
                         <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="False"/>
                     </MultiDataTrigger.Conditions>
-                    <Setter Property="Background" Value="{StaticResource JumpBg}"/>
+                    <Setter Property="Background" Value="{DynamicResource JumpBg}"/>
                 </MultiDataTrigger>
                 <DataTrigger Binding="{Binding IsBigJump}" Value="True">
-                    <Setter Property="Foreground" Value="{StaticResource JumpText}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource JumpText}"/>
                     <Setter Property="FontWeight" Value="Bold"/>
                 </DataTrigger>
             </Style.Triggers>
@@ -70,20 +70,20 @@
         <!-- Key-Übergang: grün = passt, rot = passt nicht -->
         <Style x:Key="KeyStepCell" TargetType="DataGridCell" BasedOn="{StaticResource GridCell}">
             <Setter Property="ToolTip" Value="{Binding KeyHint}"/>
-            <Setter Property="Foreground" Value="{StaticResource MutedText}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedText}"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding KeyFits}" Value="True">
-                    <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
                 </DataTrigger>
                 <MultiDataTrigger>
                     <MultiDataTrigger.Conditions>
                         <Condition Binding="{Binding KeyMismatch}" Value="True"/>
                         <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="False"/>
                     </MultiDataTrigger.Conditions>
-                    <Setter Property="Background" Value="{StaticResource JumpBg}"/>
+                    <Setter Property="Background" Value="{DynamicResource JumpBg}"/>
                 </MultiDataTrigger>
                 <DataTrigger Binding="{Binding KeyMismatch}" Value="True">
-                    <Setter Property="Foreground" Value="{StaticResource JumpText}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource JumpText}"/>
                     <Setter Property="FontWeight" Value="Bold"/>
                 </DataTrigger>
             </Style.Triggers>
@@ -92,17 +92,17 @@
         <!-- Energy-Sprung: rot, wenn größer als erlaubt -->
         <Style x:Key="EnergyJumpCell" TargetType="DataGridCell" BasedOn="{StaticResource GridCell}">
             <Setter Property="ToolTip" Value="{Binding EnergyJumpHint}"/>
-            <Setter Property="Foreground" Value="{StaticResource MutedText}"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedText}"/>
             <Style.Triggers>
                 <MultiDataTrigger>
                     <MultiDataTrigger.Conditions>
                         <Condition Binding="{Binding IsBigEnergyJump}" Value="True"/>
                         <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="False"/>
                     </MultiDataTrigger.Conditions>
-                    <Setter Property="Background" Value="{StaticResource JumpBg}"/>
+                    <Setter Property="Background" Value="{DynamicResource JumpBg}"/>
                 </MultiDataTrigger>
                 <DataTrigger Binding="{Binding IsBigEnergyJump}" Value="True">
-                    <Setter Property="Foreground" Value="{StaticResource JumpText}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource JumpText}"/>
                     <Setter Property="FontWeight" Value="Bold"/>
                 </DataTrigger>
             </Style.Triggers>
@@ -115,8 +115,8 @@
                         <Condition Binding="{Binding Track.EnergyOutOfRange}" Value="True"/>
                         <Condition Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="False"/>
                     </MultiDataTrigger.Conditions>
-                    <Setter Property="Background" Value="{StaticResource WarnCellBg}"/>
-                    <Setter Property="Foreground" Value="{StaticResource WarnCellText}"/>
+                    <Setter Property="Background" Value="{DynamicResource WarnCellBg}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource WarnCellText}"/>
                     <Setter Property="FontWeight" Value="SemiBold"/>
                 </MultiDataTrigger>
             </Style.Triggers>
@@ -149,7 +149,7 @@
         </Grid.RowDefinitions>
 
         <!-- Werkzeugleiste -->
-        <Border Grid.Row="0" Background="{StaticResource PanelBg}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,0,0,1" Padding="12,8">
+        <Border Grid.Row="0" Background="{DynamicResource PanelBg}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,0,0,1" Padding="12,8">
             <DockPanel LastChildFill="False">
                 <Button Content="iTunes-XML öffnen …" Click="OpenXml_Click" Style="{StaticResource ToolButton}"
                         ToolTip="iTunes-Bibliothek (XML) auswählen. Die Datei wird nur gelesen, nie verändert."/>
@@ -168,7 +168,7 @@
                 <Popup x:Name="WheelPopup" PlacementTarget="{Binding ElementName=WheelButton}" Placement="Bottom"
                        VerticalOffset="8" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade"
                        Closed="WheelPopup_Closed">
-                    <Border Background="{StaticResource WindowBg}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                    <Border Background="{DynamicResource WindowBg}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
                             CornerRadius="8" Padding="6" Margin="0,0,12,12">
                         <Border.Effect>
                             <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.5"/>
@@ -180,10 +180,10 @@
 
                             <!-- Merksätze unter dem Bild -->
                             <StackPanel x:Name="WheelNotes" Margin="10,10,10,6" Width="620">
-                                <TextBlock FontSize="15" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}">
-                                    <Run Text="Meine BPM-Range: "/><Run x:Name="WheelBpmRange" Text="110 – 130" Foreground="{StaticResource AccentBrush}"/><Run Text=" BPM"/>
+                                <TextBlock FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}">
+                                    <Run Text="Meine BPM-Range: "/><Run x:Name="WheelBpmRange" Text="110 – 130" Foreground="{DynamicResource AccentBrush}"/><Run Text=" BPM"/>
                                 </TextBlock>
-                                <TextBlock x:Name="WheelJumpNote" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{StaticResource MutedText}"
+                                <TextBlock x:Name="WheelJumpNote" TextWrapping="Wrap" Margin="0,4,0,0" Foreground="{DynamicResource MutedText}"
                                            Text="BPM-Sprünge von Titel zu Titel klein halten – sonst wird der Übergang holprig. Faustregel: höchstens 5 BPM pro Übergang, größere Tempowechsel lieber in kleinen Schritten über mehrere Titel."/>
                             </StackPanel>
                         </StackPanel>
@@ -191,9 +191,9 @@
                 </Popup>
 
                 <!-- Richtwerte zum Lernen -->
-                <Border Margin="14,0,0,0" Padding="10,3" CornerRadius="4" Background="{StaticResource SidebarBg}">
+                <Border Margin="14,0,0,0" Padding="10,3" CornerRadius="4" Background="{DynamicResource SidebarBg}">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="Richtwerte:" VerticalAlignment="Center" Foreground="{StaticResource MutedText}" Margin="0,0,10,0"/>
+                        <TextBlock Text="Richtwerte:" VerticalAlignment="Center" Foreground="{DynamicResource MutedText}" Margin="0,0,10,0"/>
 
                         <CheckBox x:Name="BpmRangeCheck" Content="BPM" VerticalAlignment="Center"
                                   Checked="Range_Changed" Unchecked="Range_Changed"
@@ -220,7 +220,7 @@
                         <Popup x:Name="RangeHelpPopup" PlacementTarget="{Binding ElementName=RangeHelpButton}" Placement="Bottom"
                                VerticalOffset="8" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade"
                                Closed="RangeHelpPopup_Closed">
-                            <Border Background="{StaticResource WindowBg}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                            <Border Background="{DynamicResource WindowBg}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
                                     CornerRadius="8" Padding="16,12" Margin="0,0,12,12" Width="440">
                                 <Border.Effect>
                                     <DropShadowEffect BlurRadius="16" ShadowDepth="3" Opacity="0.5"/>
@@ -236,7 +236,7 @@
                                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
                                         <Run Text="Ausgegraute ausblenden: " FontWeight="SemiBold"/><Run Text="zeigt nur passende Titel. Es wird nichts gelöscht."/>
                                     </TextBlock>
-                                    <TextBlock Text="In deinen eigenen Playlists siehst du außerdem:" Foreground="{StaticResource MutedText}" Margin="0,0,0,4"/>
+                                    <TextBlock Text="In deinen eigenen Playlists siehst du außerdem:" Foreground="{DynamicResource MutedText}" Margin="0,0,0,4"/>
                                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,3">
                                         <Run Text="Δ BPM rot: " FontWeight="SemiBold"/><Run Text="Tempo-Sprung über 5 BPM – der Übergang wird holprig."/>
                                     </TextBlock>
@@ -246,7 +246,7 @@
                                     <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
                                         <Run Text="Key-Übergang ✓ / ✗: " FontWeight="SemiBold"/><Run Text="passt die Tonart zum vorherigen Titel? Die Regeln zeigt das Camelot-Rad (rundes Bild oben)."/>
                                     </TextBlock>
-                                    <TextBlock Text="Die Zahlen kannst du jederzeit ändern oder die Haken abschalten." Foreground="{StaticResource MutedText}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="Die Zahlen kannst du jederzeit ändern oder die Haken abschalten." Foreground="{DynamicResource MutedText}" TextWrapping="Wrap"/>
                                 </StackPanel>
                             </Border>
                         </Popup>
@@ -254,12 +254,25 @@
                 </Border>
 
                 <!-- Suche -->
+                <!-- Hilfe (F1) -->
+                <Button x:Name="HelpButton" DockPanel.Dock="Right" Click="HelpButton_Click" Margin="10,0,0,0" Padding="8,4"
+                        VerticalAlignment="Center" Cursor="Hand" ToolTip="Hilfe zu allen Funktionen (F1)">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE897;" FontFamily="{StaticResource IconFont}" FontSize="14" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                        <TextBlock Text="Hilfe" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <!-- Hell / dunkel umschalten -->
+                <Button x:Name="ThemeButton" DockPanel.Dock="Right" Click="ThemeButton_Click" Margin="10,0,0,0" Padding="8,4"
+                        VerticalAlignment="Center" Cursor="Hand" ToolTip="Zwischen hellem und dunklem Design umschalten">
+                    <TextBlock x:Name="ThemeButtonIcon" Text="&#xE706;" FontFamily="{StaticResource IconFont}" FontSize="15"/>
+                </Button>
                 <Grid DockPanel.Dock="Right" Width="290" VerticalAlignment="Center">
                     <TextBox x:Name="SearchBox" Padding="26,4,6,4" TextChanged="Search_TextChanged"
                              ToolTip="Sucht in Interpret, Titel, Album, Genre und Jahr. Mehrere Wörter grenzen ein, z. B. „Deep House 2019“. (Strg + F)"/>
-                    <TextBlock Text="&#xE71E;" FontFamily="{StaticResource IconFont}" Foreground="{StaticResource MutedText}"
+                    <TextBlock Text="&#xE71E;" FontFamily="{StaticResource IconFont}" Foreground="{DynamicResource MutedText}"
                                Margin="8,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
-                    <TextBlock x:Name="SearchPlaceholder" Text="Interpret, Titel, Jahr, Album, Genre …" Foreground="{StaticResource GreyedText}"
+                    <TextBlock x:Name="SearchPlaceholder" Text="Interpret, Titel, Jahr, Album, Genre …" Foreground="{DynamicResource GreyedText}"
                                Margin="27,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
                 </Grid>
             </DockPanel>
@@ -274,7 +287,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Seitenleiste -->
-            <Grid Grid.Column="0" Background="{StaticResource SidebarBg}">
+            <Grid Grid.Column="0" Background="{DynamicResource SidebarBg}">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*" MinHeight="90"/>
                     <RowDefinition Height="Auto"/>
@@ -285,7 +298,7 @@
                 <DockPanel Grid.Row="0">
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                         <TextBlock Text="BIBLIOTHEK" Style="{StaticResource SectionHeader}" Margin="12,10,6,4"/>
-                        <TextBlock Text="· nur lesen" FontSize="11" Foreground="{StaticResource MutedText}" Margin="0,10,0,4"/>
+                        <TextBlock Text="· nur lesen" FontSize="11" Foreground="{DynamicResource MutedText}" Margin="0,10,0,4"/>
                     </StackPanel>
                     <TreeView x:Name="LibraryTree" SelectedItemChanged="LibraryTree_SelectedItemChanged"
                               TreeViewItem.Expanded="LibraryTree_Expanded"
@@ -309,13 +322,13 @@
                                                TextAlignment="Center" VerticalAlignment="Center">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
-                                                <Setter Property="Foreground" Value="{StaticResource MutedText}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource MutedText}"/>
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding IsGold}" Value="True">
-                                                        <Setter Property="Foreground" Value="{StaticResource FolderBrush}"/>
+                                                        <Setter Property="Foreground" Value="{DynamicResource FolderBrush}"/>
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding IsFavorite}" Value="True">
-                                                        <Setter Property="Foreground" Value="{StaticResource FolderBrush}"/>
+                                                        <Setter Property="Foreground" Value="{DynamicResource FolderBrush}"/>
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -328,16 +341,16 @@
                             <HierarchicalDataTemplate DataType="{x:Type m:ITunesPlaylist}" ItemsSource="{Binding Children}">
                                 <StackPanel Orientation="Horizontal">
                                     <Grid Width="20" Margin="0,0,7,0" VerticalAlignment="Center" Opacity="0.85">
-                                        <TextBlock Text="&#xE8D6;" FontFamily="{StaticResource IconFont}" FontSize="15" Foreground="{StaticResource MutedText}"
+                                        <TextBlock Text="&#xE8D6;" FontFamily="{StaticResource IconFont}" FontSize="15" Foreground="{DynamicResource MutedText}"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                                    Visibility="{Binding IsRoot, Converter={StaticResource BoolToVis}}"/>
-                                        <TextBlock Text="&#xE8F1;" FontFamily="{StaticResource IconFont}" FontSize="14" Foreground="{StaticResource MutedText}"
+                                        <TextBlock Text="&#xE8F1;" FontFamily="{StaticResource IconFont}" FontSize="14" Foreground="{DynamicResource MutedText}"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                                    Visibility="{Binding IsLibrary, Converter={StaticResource BoolToVis}}"/>
-                                        <TextBlock Text="{Binding FolderGlyph}" FontFamily="{StaticResource IconFont}" FontSize="15" Foreground="{StaticResource FolderBrush}"
+                                        <TextBlock Text="{Binding FolderGlyph}" FontFamily="{StaticResource IconFont}" FontSize="15" Foreground="{DynamicResource FolderBrush}"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                                    Visibility="{Binding ShowFolderIcon, Converter={StaticResource BoolToVis}}"/>
-                                        <TextBlock Text="&#x266B;" FontFamily="{StaticResource NoteFont}" FontSize="15" Foreground="{StaticResource NoteBrush}"
+                                        <TextBlock Text="&#x266B;" FontFamily="{StaticResource NoteFont}" FontSize="15" Foreground="{DynamicResource NoteBrush}"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                                    Visibility="{Binding IsPlaylist, Converter={StaticResource BoolToVis}}"/>
                                     </Grid>
@@ -355,7 +368,7 @@
                     <GridSplitter.Template>
                         <ControlTemplate TargetType="GridSplitter">
                             <Border Background="Transparent">
-                                <Rectangle Height="2" Fill="{StaticResource AccentBrush}" Margin="10,0" VerticalAlignment="Center"/>
+                                <Rectangle Height="2" Fill="{DynamicResource AccentBrush}" Margin="10,0" VerticalAlignment="Center"/>
                             </Border>
                         </ControlTemplate>
                     </GridSplitter.Template>
@@ -367,13 +380,13 @@
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="10,6,10,10">
                         <Button Click="NewFolder_Click" Style="{StaticResource ToolButton}" Padding="8,4" ToolTip="Neuen Ordner anlegen">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE8B7;" FontFamily="{StaticResource IconFont}" Foreground="{StaticResource FolderBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="&#xE8B7;" FontFamily="{StaticResource IconFont}" Foreground="{DynamicResource FolderBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="+ Ordner"/>
                             </StackPanel>
                         </Button>
                         <Button Click="NewPlaylist_Click" Style="{StaticResource ToolButton}" Padding="8,4" ToolTip="Neue Set-Playlist anlegen">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#x266B;" FontFamily="{StaticResource NoteFont}" Foreground="{StaticResource NoteBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="&#x266B;" FontFamily="{StaticResource NoteFont}" Foreground="{DynamicResource NoteBrush}" Margin="0,0,6,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="+ Playlist"/>
                             </StackPanel>
                         </Button>
@@ -405,30 +418,30 @@
                                     <StackPanel Orientation="Horizontal">
                                         <!-- Ordner = Ordnersymbol (gold), Playlist = Musiknote (grün) -->
                                         <Grid Width="20" Margin="0,0,7,0" VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding FolderGlyph}" FontFamily="{StaticResource IconFont}" FontSize="15" Foreground="{StaticResource FolderBrush}"
+                                            <TextBlock Text="{Binding FolderGlyph}" FontFamily="{StaticResource IconFont}" FontSize="15" Foreground="{DynamicResource FolderBrush}"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"
                                                        Visibility="{Binding IsFolder, Converter={StaticResource BoolToVis}}"/>
-                                            <TextBlock Text="&#x266B;" FontFamily="{StaticResource NoteFont}" FontSize="15" Foreground="{StaticResource NoteBrush}"
+                                            <TextBlock Text="&#x266B;" FontFamily="{StaticResource NoteFont}" FontSize="15" Foreground="{DynamicResource NoteBrush}"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"
                                                        Visibility="{Binding IsPlaylist, Converter={StaticResource BoolToVis}}"/>
                                         </Grid>
                                         <TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
-                                        <TextBlock Text="{Binding CountText}" Foreground="{StaticResource MutedText}" FontSize="11"
+                                        <TextBlock Text="{Binding CountText}" Foreground="{DynamicResource MutedText}" FontSize="11"
                                                    Margin="7,0,0,0" VerticalAlignment="Center"/>
-                                        <TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" FontSize="12" Foreground="{StaticResource WarnCellText}"
+                                        <TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" FontSize="12" Foreground="{DynamicResource WarnCellText}"
                                                    Margin="7,0,0,0" VerticalAlignment="Center" ToolTip="Abgeschlossen"
                                                    Visibility="{Binding Locked, Converter={StaticResource BoolToVis}}"/>
                                     </StackPanel>
                                 </HierarchicalDataTemplate>
                             </TreeView.ItemTemplate>
                         </TreeView>
-                        <TextBlock x:Name="OwnEmptyHint" TextWrapping="Wrap" Margin="16,8,16,0" Foreground="{StaticResource MutedText}" IsHitTestVisible="False"
+                        <TextBlock x:Name="OwnEmptyHint" TextWrapping="Wrap" Margin="16,8,16,0" Foreground="{DynamicResource MutedText}" IsHitTestVisible="False"
                                    Text="Hier entstehen deine eigenen Ordner und Set-Playlists. Lege unten einen Ordner oder eine Playlist an."/>
                     </Grid>
                 </DockPanel>
             </Grid>
 
-            <GridSplitter Grid.Column="1" Width="5" Background="{StaticResource LineBrush}" HorizontalAlignment="Stretch" ResizeBehavior="PreviousAndNext"/>
+            <GridSplitter Grid.Column="1" Width="5" Background="{DynamicResource LineBrush}" HorizontalAlignment="Stretch" ResizeBehavior="PreviousAndNext"/>
 
             <!-- Titelliste -->
             <Grid Grid.Column="2">
@@ -465,10 +478,10 @@
                         </StackPanel>
                     </Button>
                     <Button x:Name="ExportButton" DockPanel.Dock="Right" Click="Export_Click" Visibility="Collapsed" VerticalAlignment="Center"
-                            ToolTip="Als .m3u8 speichern – für deinen DJ-Player oder Rekordbox. Musikdateien bleiben unberührt.">
+                            ToolTip="Als M3U8-Playlist (für deinen DJ-Player oder Rekordbox) oder als CSV-Tabelle (zum Auswerten) speichern. Musikdateien bleiben unberührt.">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xEDE1;" FontFamily="{StaticResource IconFont}" Margin="0,0,7,0" VerticalAlignment="Center"/>
-                            <TextBlock x:Name="ExportButtonText" Text="Als M3U8 exportieren …"/>
+                            <TextBlock x:Name="ExportButtonText" Text="Exportieren …"/>
                         </StackPanel>
                     </Button>
                     <StackPanel Orientation="Horizontal">
@@ -485,27 +498,27 @@
 
                 <!-- Set-Planung: nur bei eigenen Playlists -->
                 <Border x:Name="SetPlanPanel" Grid.Row="1" Margin="16,0,16,10" Padding="16,10,16,10" CornerRadius="6"
-                        Background="{StaticResource PanelBg}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1" Visibility="Collapsed">
+                        Background="{DynamicResource PanelBg}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1" Visibility="Collapsed">
                     <StackPanel>
                         <DockPanel>
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock Text="Set" Foreground="{StaticResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                <TextBlock Text="Set" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" Margin="0,0,6,0"/>
                                 <TextBox x:Name="SetTargetBox" Width="52" HorizontalContentAlignment="Center" VerticalAlignment="Center"
                                          LostFocus="SetPlanBox_LostFocus" KeyDown="SetPlanBox_KeyDown"
                                          ToolTip="Geplante Set-Länge in Stunden, z. B. 2 oder 2:30"/>
-                                <TextBlock Text="Std   + Puffer" Foreground="{StaticResource MutedText}" VerticalAlignment="Center" Margin="6,0"/>
+                                <TextBlock Text="Std   + Puffer" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" Margin="6,0"/>
                                 <TextBox x:Name="SetBufferBox" Width="52" HorizontalContentAlignment="Center" VerticalAlignment="Center"
                                          LostFocus="SetPlanBox_LostFocus" KeyDown="SetPlanBox_KeyDown"
                                          ToolTip="Puffer in Stunden – mindestens 0:30, besser 1"/>
-                                <TextBlock Text="Std" Foreground="{StaticResource MutedText}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                <TextBlock Text="Std" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" Margin="6,0,0,0"/>
                             </StackPanel>
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#x266B;" FontFamily="{StaticResource NoteFont}" FontSize="18" Foreground="{StaticResource NoteBrush}"
+                                <TextBlock Text="&#x266B;" FontFamily="{StaticResource NoteFont}" FontSize="18" Foreground="{DynamicResource NoteBrush}"
                                            VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <TextBlock x:Name="SetCountText" FontSize="18" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                <TextBlock Text="·" FontSize="18" Foreground="{StaticResource MutedText}" Margin="10,0" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="SetPlayedText" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource AccentBrush}" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="SetOfText" Foreground="{StaticResource MutedText}" VerticalAlignment="Center" Margin="10,2,0,0"/>
+                                <TextBlock Text="·" FontSize="18" Foreground="{DynamicResource MutedText}" Margin="10,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="SetPlayedText" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource AccentBrush}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="SetOfText" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center" Margin="10,2,0,0"/>
                             </StackPanel>
                         </DockPanel>
 
@@ -517,16 +530,16 @@
                                     <ColumnDefinition x:Name="MinBufferZoneCol" Width="30*"/>
                                     <ColumnDefinition x:Name="RestBufferZoneCol" Width="30*"/>
                                 </Grid.ColumnDefinitions>
-                                <Border Grid.Column="0" Background="#3A3D41" CornerRadius="6,0,0,6" ToolTip="Set"/>
-                                <Border Grid.Column="1" Background="#4D3B2C" ToolTip="Mindest-Puffer (30 Minuten)"/>
-                                <Border Grid.Column="2" Background="#463E30" CornerRadius="0,6,6,0" ToolTip="Restlicher Puffer"/>
+                                <Border Grid.Column="0" Background="{DynamicResource SetZoneBg}" CornerRadius="6,0,0,6" ToolTip="Set"/>
+                                <Border Grid.Column="1" Background="{DynamicResource MinBufferZoneBg}" ToolTip="Mindest-Puffer (30 Minuten)"/>
+                                <Border Grid.Column="2" Background="{DynamicResource RestBufferZoneBg}" CornerRadius="0,6,6,0" ToolTip="Restlicher Puffer"/>
                             </Grid>
                             <Grid IsHitTestVisible="False">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition x:Name="FillCol" Width="0*"/>
                                     <ColumnDefinition x:Name="EmptyCol" Width="1*"/>
                                 </Grid.ColumnDefinitions>
-                                <Border x:Name="SetFill" Grid.Column="0" CornerRadius="6" Background="{StaticResource AccentBrush}"/>
+                                <Border x:Name="SetFill" Grid.Column="0" CornerRadius="6" Background="{DynamicResource AccentBrush}"/>
                             </Grid>
                             <Grid IsHitTestVisible="False">
                                 <Grid.ColumnDefinitions>
@@ -535,9 +548,9 @@
                                     <ColumnDefinition x:Name="MarkerRestCol" Width="30*"/>
                                 </Grid.ColumnDefinitions>
                                 <Rectangle x:Name="SetEndMarker" Grid.Column="1" HorizontalAlignment="Left" Width="2" Margin="-1,-3,0,-3"
-                                           Fill="{StaticResource TextBrush}"/>
+                                           Fill="{DynamicResource TextBrush}"/>
                                 <Rectangle x:Name="MinBufferMarker" Grid.Column="2" HorizontalAlignment="Left" Width="2" Margin="-1,-3,0,-3"
-                                           Fill="{StaticResource OrangeBrush}"/>
+                                           Fill="{DynamicResource OrangeBrush}"/>
                             </Grid>
                         </Grid>
 
@@ -548,13 +561,13 @@
                                 <ColumnDefinition x:Name="LabelMinCol" Width="30*"/>
                                 <ColumnDefinition x:Name="LabelRestCol" Width="30*"/>
                             </Grid.ColumnDefinitions>
-                            <TextBlock x:Name="SetEndLabel" Grid.Column="0" HorizontalAlignment="Right" FontSize="11" Foreground="{StaticResource MutedText}" Margin="0,0,4,0"/>
-                            <TextBlock x:Name="MinBufferLabel" Grid.Column="1" HorizontalAlignment="Right" FontSize="11" Foreground="{StaticResource OrangeBrush}" Margin="0,0,4,0"/>
-                            <TextBlock x:Name="FullBufferLabel" Grid.Column="2" HorizontalAlignment="Right" FontSize="11" Foreground="{StaticResource MutedText}"/>
+                            <TextBlock x:Name="SetEndLabel" Grid.Column="0" HorizontalAlignment="Right" FontSize="11" Foreground="{DynamicResource MutedText}" Margin="0,0,4,0"/>
+                            <TextBlock x:Name="MinBufferLabel" Grid.Column="1" HorizontalAlignment="Right" FontSize="11" Foreground="{DynamicResource OrangeBrush}" Margin="0,0,4,0"/>
+                            <TextBlock x:Name="FullBufferLabel" Grid.Column="2" HorizontalAlignment="Right" FontSize="11" Foreground="{DynamicResource MutedText}"/>
                         </Grid>
 
                         <DockPanel>
-                            <TextBlock x:Name="SetAverageText" DockPanel.Dock="Right" Foreground="{StaticResource MutedText}" Margin="12,0,0,0"/>
+                            <TextBlock x:Name="SetAverageText" DockPanel.Dock="Right" Foreground="{DynamicResource MutedText}" Margin="12,0,0,0"/>
                             <TextBlock x:Name="SetKeyText" DockPanel.Dock="Right" Margin="12,0,0,0" FontWeight="SemiBold"/>
                             <TextBlock x:Name="SetEnergyJumpText" DockPanel.Dock="Right" Margin="12,0,0,0" FontWeight="SemiBold"/>
                             <TextBlock x:Name="SetJumpText" DockPanel.Dock="Right" Margin="12,0,0,0" FontWeight="SemiBold"/>
@@ -568,8 +581,8 @@
                           CanUserReorderColumns="True" CanUserResizeColumns="True" CanUserSortColumns="True"
                           SelectionMode="Extended" SelectionUnit="FullRow"
                           HeadersVisibility="Column" GridLinesVisibility="Horizontal"
-                          HorizontalGridLinesBrush="{StaticResource GridLineBrush}" Background="{StaticResource GridBg}" Foreground="{StaticResource TextBrush}" BorderThickness="0,1,0,0"
-                          BorderBrush="{StaticResource LineBrush}" RowBackground="{StaticResource GridBg}"
+                          HorizontalGridLinesBrush="{DynamicResource GridLineBrush}" Background="{DynamicResource GridBg}" Foreground="{DynamicResource TextBrush}" BorderThickness="0,1,0,0"
+                          BorderBrush="{DynamicResource LineBrush}" RowBackground="{DynamicResource GridBg}"
                           CellStyle="{StaticResource GridCell}"
                           EnableRowVirtualization="True" EnableColumnVirtualization="True"
                           VirtualizingPanel.VirtualizationMode="Recycling"
@@ -590,11 +603,11 @@
                     <DataGrid.ColumnHeaderStyle>
                         <Style TargetType="DataGridColumnHeader">
                             <Setter Property="Padding" Value="8,7"/>
-                            <Setter Property="Background" Value="{StaticResource HeaderBg}"/>
-                            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+                            <Setter Property="Background" Value="{DynamicResource HeaderBg}"/>
+                            <Setter Property="BorderBrush" Value="{DynamicResource LineBrush}"/>
                             <Setter Property="BorderThickness" Value="0,0,1,1"/>
                             <Setter Property="FontWeight" Value="SemiBold"/>
-                            <Setter Property="Foreground" Value="{StaticResource MutedText}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource MutedText}"/>
                             <Setter Property="Cursor" Value="Hand"/>
                             <Setter Property="ToolTip" Value="Klicken zum Sortieren – noch einmal klicken dreht die Richtung um"/>
                             <Setter Property="Template">
@@ -606,7 +619,7 @@
                                                 <DockPanel>
                                                     <!-- Sortierpfeil: ▲ aufsteigend, ▼ absteigend -->
                                                     <TextBlock x:Name="SortArrow" DockPanel.Dock="Right" FontFamily="{StaticResource IconFont}" FontSize="10"
-                                                               Margin="6,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource AccentBrush}" Visibility="Collapsed"/>
+                                                               Margin="6,0,0,0" VerticalAlignment="Center" Foreground="{DynamicResource AccentBrush}" Visibility="Collapsed"/>
                                                     <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
                                                 </DockPanel>
                                             </Border>
@@ -624,18 +637,18 @@
                                         </Grid>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource HoverBg}"/>
-                                                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                                                <Setter TargetName="Bd" Property="Background" Value="{DynamicResource HoverBg}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                             </Trigger>
                                             <Trigger Property="SortDirection" Value="Ascending">
                                                 <Setter TargetName="SortArrow" Property="Text" Value="&#xE70E;"/>
                                                 <Setter TargetName="SortArrow" Property="Visibility" Value="Visible"/>
-                                                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                             </Trigger>
                                             <Trigger Property="SortDirection" Value="Descending">
                                                 <Setter TargetName="SortArrow" Property="Text" Value="&#xE70D;"/>
                                                 <Setter TargetName="SortArrow" Property="Visibility" Value="Visible"/>
-                                                <Setter Property="Foreground" Value="{StaticResource TextBrush}"/>
+                                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                             </Trigger>
                                         </ControlTemplate.Triggers>
                                     </ControlTemplate>
@@ -649,18 +662,18 @@
                             <Style.Triggers>
                                 <!-- außerhalb der Richtwerte: ausgegraut -->
                                 <DataTrigger Binding="{Binding Track.IsGreyedOut}" Value="True">
-                                    <Setter Property="Foreground" Value="{StaticResource GreyedText}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource GreyedText}"/>
                                 </DataTrigger>
                                 <!-- Titel fehlt in iTunes -->
                                 <DataTrigger Binding="{Binding Track.IsMissing}" Value="True">
-                                    <Setter Property="Foreground" Value="{StaticResource MissingText}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource MissingText}"/>
                                     <Setter Property="FontStyle" Value="Italic"/>
                                     <Setter Property="ToolTip" Value="Dieser Titel ist in der geladenen iTunes-XML nicht (mehr) vorhanden."/>
                                 </DataTrigger>
                                 <!-- läuft gerade -->
                                 <DataTrigger Binding="{Binding Track.IsPlaying}" Value="True">
                                     <Setter Property="FontWeight" Value="Bold"/>
-                                    <Setter Property="Foreground" Value="{StaticResource AccentBrush}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
                                 </DataTrigger>
                             </Style.Triggers>
                         </Style>
@@ -692,24 +705,24 @@
                 </DataGrid>
 
                 <TextBlock x:Name="EmptyHint" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center"
-                           Foreground="{StaticResource MutedText}" TextWrapping="Wrap" MaxWidth="480" IsHitTestVisible="False"/>
+                           Foreground="{DynamicResource MutedText}" TextWrapping="Wrap" MaxWidth="480" IsHitTestVisible="False"/>
 
                 <!-- Willkommen: erscheint, solange links nichts ausgewählt ist -->
                 <Border x:Name="WelcomePanel" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"
-                        Background="{StaticResource PanelBg}" BorderBrush="{StaticResource LineBrush}" BorderThickness="1"
+                        Background="{DynamicResource PanelBg}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="1"
                         CornerRadius="10" Padding="28,22" MaxWidth="560">
                     <StackPanel>
                         <TextBlock Text="Willkommen im Musikorganizer" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                        <TextBlock Text="In drei Schritten zur ersten Playlist:" Foreground="{StaticResource MutedText}" Margin="0,0,0,16"/>
+                        <TextBlock Text="In drei Schritten zur ersten Playlist:" Foreground="{DynamicResource MutedText}" Margin="0,0,0,16"/>
 
                         <Grid Margin="0,0,0,12">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition/></Grid.ColumnDefinitions>
-                            <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource AccentBrush}" VerticalAlignment="Top">
-                                <TextBlock Text="1" Foreground="{StaticResource OnAccentText}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Border Width="26" Height="26" CornerRadius="13" Background="{DynamicResource AccentBrush}" VerticalAlignment="Top">
+                                <TextBlock Text="1" Foreground="{DynamicResource OnAccentText}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <StackPanel Grid.Column="1">
                                 <TextBlock Text="Musik wählen" FontWeight="SemiBold"/>
-                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedText}"
+                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MutedText}"
                                            Text="Links unter „Dieser PC“ einen Ordner mit deiner Musik anklicken – auf dem PC, einer USB-Festplatte oder dem NAS."/>
                                 <Button Content="Musikordner wählen …" Click="WelcomePickFolder_Click" HorizontalAlignment="Left" Margin="0,8,0,0"/>
                             </StackPanel>
@@ -717,39 +730,39 @@
 
                         <Grid Margin="0,0,0,12">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition/></Grid.ColumnDefinitions>
-                            <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource AccentBrush}" VerticalAlignment="Top">
-                                <TextBlock Text="2" Foreground="{StaticResource OnAccentText}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Border Width="26" Height="26" CornerRadius="13" Background="{DynamicResource AccentBrush}" VerticalAlignment="Top">
+                                <TextBlock Text="2" Foreground="{DynamicResource OnAccentText}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <StackPanel Grid.Column="1">
                                 <TextBlock Text="Playlist anlegen" FontWeight="SemiBold"/>
-                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedText}"
+                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MutedText}"
                                            Text="Unten links auf „+ Playlist“ klicken, z. B. „Warm-up 22 Uhr“."/>
                             </StackPanel>
                         </Grid>
 
                         <Grid Margin="0,0,0,16">
                             <Grid.ColumnDefinitions><ColumnDefinition Width="38"/><ColumnDefinition/></Grid.ColumnDefinitions>
-                            <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource AccentBrush}" VerticalAlignment="Top">
-                                <TextBlock Text="3" Foreground="{StaticResource OnAccentText}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Border Width="26" Height="26" CornerRadius="13" Background="{DynamicResource AccentBrush}" VerticalAlignment="Top">
+                                <TextBlock Text="3" Foreground="{DynamicResource OnAccentText}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                             <StackPanel Grid.Column="1">
                                 <TextBlock Text="Titel hineinlegen" FontWeight="SemiBold"/>
-                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedText}"
+                                <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MutedText}"
                                            Text="Titel markieren › Rechtsklick › „Zu Playlist hinzufügen“ – oder Dateien einfach aus dem Windows-Explorer auf die Playlist ziehen."/>
                             </StackPanel>
                         </Grid>
 
-                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedText}"
+                        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource MutedText}"
                                    Text="In der Playlist zeigt dir das Programm dann, ob BPM, Key und Energy gut zusammenpassen. Was die Markierungen bedeuten, erklärt das „?“ oben bei den Richtwerten."/>
-                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource GreyedText}" Margin="0,10,0,0"
-                                   Text="Du nutzt iTunes? Dann oben „iTunes-XML öffnen …“ – das ist aber nicht nötig."/>
+                        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource GreyedText}" Margin="0,10,0,0"
+                                   Text="Du nutzt iTunes? Dann oben „iTunes-XML öffnen …“ – das ist aber nicht nötig. Alles zum Nachlesen: oben „Hilfe“ oder Taste F1."/>
                     </StackPanel>
                 </Border>
             </Grid>
         </Grid>
 
         <!-- Player -->
-        <Border Grid.Row="2" Background="{StaticResource PanelBg}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="14,8">
+        <Border Grid.Row="2" Background="{DynamicResource PanelBg}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="14,8">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
@@ -772,11 +785,11 @@
                     </Grid.RowDefinitions>
                     <StackPanel Orientation="Horizontal">
                         <TextBlock x:Name="NowTitle" Text="Doppelklick auf einen Titel spielt ihn ab" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="520"/>
-                        <TextBlock x:Name="NowMeta" Foreground="{StaticResource MutedText}" Margin="12,0,0,0"/>
+                        <TextBlock x:Name="NowMeta" Foreground="{DynamicResource MutedText}" Margin="12,0,0,0"/>
                     </StackPanel>
                     <DockPanel Grid.Row="1" Margin="0,4,0,0">
-                        <TextBlock x:Name="ElapsedText" Text="0:00" Width="44" Foreground="{StaticResource MutedText}" VerticalAlignment="Center"/>
-                        <TextBlock x:Name="TotalText" Text="0:00" Width="44" TextAlignment="Right" DockPanel.Dock="Right" Foreground="{StaticResource MutedText}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="ElapsedText" Text="0:00" Width="44" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="TotalText" Text="0:00" Width="44" TextAlignment="Right" DockPanel.Dock="Right" Foreground="{DynamicResource MutedText}" VerticalAlignment="Center"/>
                         <Slider x:Name="SeekSlider" Minimum="0" Maximum="1" IsMoveToPointEnabled="True" VerticalAlignment="Center"
                                 Thumb.DragStarted="Seek_DragStarted" Thumb.DragCompleted="Seek_DragCompleted"
                                 ValueChanged="Seek_ValueChanged" Focusable="False"/>
@@ -784,7 +797,15 @@
                 </Grid>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <TextBlock Text="&#xE767;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource MutedText}"/>
+                    <!-- Soundkarte wählen -->
+                    <Button x:Name="DeviceButton" Click="DeviceButton_Click" Margin="0,0,8,0" Padding="6,3" VerticalAlignment="Center"
+                            Cursor="Hand" ToolTip="Soundkarte wählen (Windows-Standard)">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE7F5;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center" Foreground="{DynamicResource MutedText}"/>
+                            <TextBlock Text="&#xE70D;" FontFamily="{StaticResource IconFont}" FontSize="8" Margin="4,1,0,0" VerticalAlignment="Center" Foreground="{DynamicResource MutedText}"/>
+                        </StackPanel>
+                    </Button>
+                    <TextBlock Text="&#xE767;" FontFamily="{StaticResource IconFont}" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{DynamicResource MutedText}"/>
                     <Slider x:Name="VolumeSlider" Width="120" Minimum="0" Maximum="1" VerticalAlignment="Center"
                             IsMoveToPointEnabled="True" ValueChanged="Volume_ValueChanged" Focusable="False"/>
                 </StackPanel>
@@ -792,10 +813,10 @@
         </Border>
 
         <!-- Statuszeile -->
-        <Border Grid.Row="3" Background="{StaticResource SidebarBg}" BorderBrush="{StaticResource LineBrush}" BorderThickness="0,1,0,0" Padding="12,4">
+        <Border Grid.Row="3" Background="{DynamicResource SidebarBg}" BorderBrush="{DynamicResource LineBrush}" BorderThickness="0,1,0,0" Padding="12,4">
             <DockPanel>
-                <TextBlock x:Name="StatusText" Foreground="{StaticResource TextBrush}"/>
-                <TextBlock x:Name="MessageText" DockPanel.Dock="Right" HorizontalAlignment="Right" Foreground="{StaticResource MutedText}" TextTrimming="CharacterEllipsis"/>
+                <TextBlock x:Name="StatusText" Foreground="{DynamicResource TextBrush}"/>
+                <TextBlock x:Name="MessageText" DockPanel.Dock="Right" HorizontalAlignment="Right" Foreground="{DynamicResource MutedText}" TextTrimming="CharacterEllipsis"/>
             </DockPanel>
         </Border>
     </Grid>

@@ -29,6 +29,23 @@ public partial class App : Application
             "Musikorganizer", MessageBoxButton.OK, MessageBoxImage.Warning);
     }
 
+    /// <summary>Helles oder dunkles Design. Tauscht die Farbpalette aus; alles wechselt sofort mit.</summary>
+    public static bool IsLight { get; private set; }
+
+    public static void SetTheme(bool light)
+    {
+        IsLight = light;
+        var merged = Current.Resources.MergedDictionaries;
+        var uri = new Uri(light ? "Themes/Light.xaml" : "Themes/Dark.xaml", UriKind.Relative);
+        var palette = new ResourceDictionary { Source = uri };
+        int index = -1;
+        for (int i = 0; i < merged.Count; i++)
+            if (merged[i].Source?.OriginalString.StartsWith("Themes/", StringComparison.OrdinalIgnoreCase) == true) { index = i; break; }
+        if (index >= 0) merged[index] = palette; else merged.Insert(0, palette);
+
+        foreach (Window w in Current.Windows) Views.DarkTitleBar.Update(w);
+    }
+
     public static void Log(Exception? ex)
     {
         if (ex == null) return;

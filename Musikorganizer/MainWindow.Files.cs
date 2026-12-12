@@ -340,9 +340,9 @@ public partial class MainWindow
     private void LibraryTree_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
     {
         var tvi = FindParent<TreeViewItem>(e.OriginalSource as DependencyObject);
-        if (tvi?.DataContext is FolderNode { Kind: not FolderKind.Loading } node)
+        if (tvi?.DataContext is FolderNode { Kind: not FolderKind.Loading } or ITunesPlaylist)
         {
-            node.IsSelected = true;
+            ((ITreeNode)tvi.DataContext).IsSelected = true;
             tvi.Focus();
         }
     }
@@ -352,9 +352,17 @@ public partial class MainWindow
         var menu = LibraryTree.ContextMenu!;
         menu.Items.Clear();
         var tvi = FindParent<TreeViewItem>(e.OriginalSource as DependencyObject);
+        if (tvi?.DataContext is ITunesPlaylist ip)
+        {
+            // iTunes: nur lesen – aber exportieren geht
+            void Show() { if (!ReferenceEquals(_currentSource, ip)) ip.IsSelected = true; }
+            menu.Items.Add(MakeItem("Als M3U8-Playlist exportieren …", () => { Show(); ExportCurrentM3u8(); }, true, "\uEDE1"));
+            menu.Items.Add(MakeItem("Als CSV-Tabelle exportieren …", () => { Show(); ExportCurrentCsv(); }, true, "\uE9F9"));
+            return;
+        }
         if (tvi?.DataContext is not FolderNode node || node.Kind == FolderKind.Loading)
         {
-            e.Handled = true; // iTunes: kein Menü (nur lesen)
+            e.Handled = true;
             return;
         }
 

@@ -39,8 +39,11 @@ zusätzlich seine iTunes-Bibliothek einlesen. **iTunes ist aber nicht nötig.**
 | **Set-Planung** | zeigt, wie viel Spielzeit schon da ist und wie viele Titel bis zum 2-Stunden-Set plus Puffer fehlen |
 | **Camelot-Rad** | klein in der Leiste, mit einem Klick groß |
 | **Player** | zum Vorhören, der Reihe nach oder zufällig (Shuffle) |
-| **Import / Export** | Playlists als `.m3u8` / `.m3u` einladen und ausgeben, z. B. für Rekordbox oder einen DJ-Player |
-| **Dunkles Design** | Anthrazit mit cremefarbener Schrift, passt sich Laptop und großem Monitor an (Zoom) |
+| **Import / Export** | Playlists als `.m3u8` / `.m3u` einladen und ausgeben (auch iTunes-Playlisten), z. B. für Rekordbox oder einen DJ-Player |
+| **CSV-Tabelle** | jede Liste zum Auswerten in Excel, LibreOffice oder Google Tabellen speichern |
+| **Soundkarte** | die Wiedergabe-Soundkarte selbst wählen, z. B. Kopfhörer oder USB-Audio-Interface |
+| **Hell oder dunkel** | dunkel (Anthrazit mit cremefarbener Schrift) oder hell, per Knopf umschaltbar; Zoom für Laptop und großen Monitor |
+| **Hilfe im Programm** | Knopf „Hilfe“ oder F1: alle Funktionen zum Nachlesen, mit Suche |
 
 ---
 
@@ -239,13 +242,22 @@ Knopf **„Import“** (oder Rechtsklick › *Playlists einladen*): `.m3u8`- und
 von früheren Exporten. Mehrere auf einmal sind möglich. Die Titel werden mit iTunes abgeglichen, sonst liest das
 Programm BPM, Key und Energy direkt aus den Dateien. Nicht auffindbare Dateien erscheinen **rot und kursiv**.
 
-### 4.9 Export als M3U8
+### 4.9 Export als M3U8 und als CSV-Tabelle
 
-Knopf **„Als M3U8 exportieren …“** bei einer Playlist bzw. **„Ordner als M3U8 exportieren …“** bei einem Ordner
-(jede Playlist darin wird eine eigene Datei, die Unterordner bleiben erhalten).
+Oben rechts der Knopf **„Exportieren …“**. Er steht bei eigenen Playlists und Ordnern, bei **iTunes-Playlisten**
+und bei Ordnern auf dem PC. Er bietet zwei Formate an:
+
+**M3U8-Playlist** für den DJ-Player oder Rekordbox. Bei einem eigenen Ordner wird jede Playlist darin eine eigene Datei,
+die Unterordner bleiben erhalten. iTunes-Playlisten lassen sich auch per Rechtsklick in der Seitenleiste exportieren.
 Das Format `.m3u8` lesen **Rekordbox, Serato, Traktor, VirtualDJ, Mixxx, VLC** und die meisten DJ-Player.
 Die Datei enthält die vollständigen Pfade zu den Musikdateien. Geschrieben werden nur Playlist-Dateien,
 nie Musikdateien.
+
+**CSV-Tabelle** zum Auswerten, z. B. in Excel, LibreOffice oder Google Tabellen. Sie enthält genau die angezeigte Liste
+(mit Sortierung und Suche): Nr, Interpret, Titel, Jahr, Genre, Dauer, BPM, Key, Energy, die Übergänge
+(Δ BPM, Key-Übergang, Δ Energy), Kommentar, Album und Pfad. Sie wird mit Semikolon und UTF-8 gespeichert, damit Excel
+sie per Doppelklick mit richtigen Spalten und Umlauten öffnet. Auch per Rechtsklick in der Titelliste ›
+*Liste als CSV-Tabelle speichern …*
 
 ### 4.10 Player zum Vorhören
 
@@ -256,6 +268,9 @@ nie Musikdateien.
 - **🔀 Shuffle** spielt zufällig. Rechtsklick auf eine Playlist › *Zufällig abspielen*.
 - Fortschrittsbalken zum Spulen, Lautstärkeregler. Der laufende Titel ist in der Liste hervorgehoben.
 - Fehlt eine Datei oder ist sie defekt, wird sie übersprungen. Es gibt einen Hinweis, aber keinen Absturz.
+- **Soundkarte wählen:** auf das Lautsprecher-Symbol neben der Lautstärke klicken und z. B. Kopfhörer oder ein
+  USB-Audio-Interface auswählen. Ein laufender Titel spielt an derselben Stelle auf der neuen Soundkarte weiter.
+  Ist die gewählte Soundkarte nicht angeschlossen, nimmt das Programm automatisch die Windows-Standard-Soundkarte.
 
 ### 4.11 Camelot-Rad
 
@@ -267,6 +282,14 @@ Fenster, darunter die eigene BPM-Range und den Hinweis, dass BPM-Sprünge nicht 
 Das Programm passt sich der Bildschirmauflösung an (z. B. 14-Zoll-Laptop oder 32-Zoll-Monitor). Zusätzlich lässt sich
 alles **vergrößern und verkleinern**: Strg + Plus / Minus, Strg + Mausrad, Strg + 0 setzt zurück.
 Fenstergröße, Position und Zoom werden beim Beenden gemerkt.
+
+**Hell oder dunkel:** Der Knopf mit der Sonne bzw. dem Mond oben rechts schaltet sofort zwischen dunklem Design
+(Anthrazit mit cremefarbener Schrift) und hellem Design (warmes Cremeweiß mit dunkler Schrift) um. Die Wahl bleibt gespeichert.
+
+### 4.13 Hilfe im Programm
+
+Oben rechts der Knopf **„Hilfe“** oder die Taste **F1** öffnet ein Hilfe-Fenster. Links stehen die Themen, rechts der Text.
+Oben links lässt sich die Hilfe durchsuchen. Das Fenster kann offen bleiben, während man weiterarbeitet.
 
 ---
 
@@ -282,6 +305,7 @@ Fenstergröße, Position und Zoom werden beim Beenden gemerkt.
 | **Alt + ↑ / ↓** | Titel in der Playlist nach oben / unten |
 | **Entf** | Titel aus der Playlist entfernen bzw. Playlist/Ordner löschen (Seitenleiste) |
 | **F2** | Playlist oder Ordner umbenennen |
+| **F1** | Hilfe öffnen |
 
 ---
 
@@ -360,7 +384,11 @@ Musikorganizer/
 ├─ Musikorganizer.csproj      Projektdatei (Name, Version, Pakete NAudio und TagLib#)
 ├─ app.manifest               scharfe Darstellung auf jedem Bildschirm (DPI), lange Pfade
 ├─ App.xaml / App.xaml.cs     Programmstart, Sicherheitsnetz gegen Abstürze, Fehlerprotokoll
-├─ Theme.xaml                 das dunkle Design: Farben, Knöpfe, Listen, Menüs, Scrollbalken
+├─ Theme.xaml                 Aussehen von Knöpfen, Listen, Menüs, Scrollbalken
+├─ Themes/Dark.xaml           Farben dunkel (Anthrazit + Creme)
+├─ Themes/Light.xaml          Farben hell (Cremeweiß + dunkle Schrift)
+├─ MainWindow.Simple.cs       Spalten ein/aus, Willkommen, Hell/Dunkel, Soundkarte, Hilfe, CSV
+├─ Assets/Hilfe.txt           die Texte der Hilfe (F1)
 ├─ MainWindow.xaml            Aufbau des Hauptfensters (Leiste, Seitenleiste, Liste, Player)
 ├─ MainWindow.xaml.cs         was beim Klicken passiert: Playlists, Sortieren, Sprünge, Set-Planung,
 │                             Export/Import, Player, Zoom, Tastenkürzel
@@ -386,13 +414,15 @@ Musikorganizer/
 │  ├─ PlistReader.cs          liest das Apple-XML-Format, auf dem die iTunes-XML beruht
 │  ├─ M3uImporter.cs          liest .m3u8/.m3u-Playlists
 │  ├─ M3uExporter.cs          schreibt .m3u8-Playlists
+│  ├─ CsvExporter.cs          schreibt CSV-Tabellen (Excel-freundlich)
 │  ├─ RowComparer.cs          Sortierregeln der Spalten (leere Werte nach unten, Keys musikalisch)
-│  ├─ AudioPlayer.cs          spielt eine Datei ab (NAudio), meldet Ende und Fehler
+│  ├─ AudioPlayer.cs          spielt eine Datei ab (NAudio) auf der gewählten Soundkarte, meldet Ende und Fehler
 │  ├─ PlaybackQueue.cs        Reihenfolge beim Abspielen, auch zufällig
 │  └─ UserDataStore.cs        speichert sicher: Zwischendatei → austauschen, mit Sicherungskopie
 └─ Views/
-   ├─ Prompt.cs               kleines dunkles Eingabefenster (z. B. „Name der Playlist“)
-   └─ DarkTitleBar.cs         dunkle Windows-Titelleiste
+   ├─ Prompt.cs               kleines Eingabefenster (z. B. „Name der Playlist“)
+   ├─ HelpWindow.cs           das Hilfe-Fenster mit Themen und Suche
+   └─ DarkTitleBar.cs         Windows-Titelleiste passend zu hell/dunkel
 ```
 
 ### 7.4 Was im Hintergrund passiert

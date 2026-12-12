@@ -40,6 +40,12 @@ public sealed class UserData
     /// wie Mixed In Key ihn geschrieben hat. Wer möchte, schaltet es per Rechtsklick in der Titelliste ein.</summary>
     public bool AllowCommentEdit { get; set; }
 
+    /// <summary>Helles Design statt dunkel (Knopf ☀/☾ oben rechts).</summary>
+    public bool LightTheme { get; set; }
+
+    /// <summary>Gewählte Soundkarte (Name); leer = Windows-Standardgerät.</summary>
+    public string? OutputDevice { get; set; }
+
     /// <summary>Ausgeblendete Spalten (Rechtsklick auf die Spaltenüberschriften). Ab Werk: Album und Pfad.</summary>
     public List<string> HiddenColumns { get; set; } = new() { "Album", "Pfad" };
 

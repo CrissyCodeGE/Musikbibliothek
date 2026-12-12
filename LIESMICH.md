@@ -270,12 +270,16 @@ Unten in der Statuszeile siehst du, wie lang die markierten Titel zusammen sind.
 
 Fehlt eine Datei oder ist sie defekt, wird sie mit einem Hinweis übersprungen.
 
+**Soundkarte wählen:** unten rechts auf das Lautsprecher-Symbol neben der Lautstärke klicken und die Soundkarte
+auswählen (z. B. Kopfhörer oder USB-Audio-Interface). Ein laufender Titel spielt an derselben Stelle weiter.
+Ist sie nicht angeschlossen, nimmt das Programm automatisch die Windows-Standard-Soundkarte.
+
 ---
 
-## 8. Export als M3U8 (für deinen DJ-Player oder Rekordbox)
+## 8. Export als M3U8 (für deinen DJ-Player oder Rekordbox) und als CSV-Tabelle
 
-Eigene Playlist oder eigenen Ordner wählen, dann oben rechts auf **„Als M3U8 exportieren …“**
-klicken (oder Rechtsklick › Als M3U8 exportieren).
+Eigene Playlist, eigenen Ordner, **iTunes-Playlist** oder Ordner auf dem PC wählen, dann oben rechts auf
+**„Exportieren …“** klicken und das Format wählen (oder Rechtsklick in der Seitenleiste).
 
 - **Playlist:** wird als eine `.m3u8`-Datei gespeichert, in deiner Set-Reihenfolge.
 - **Ordner:** Alle Playlists darin werden als einzelne `.m3u8` gespeichert. Unterordner werden
@@ -286,15 +290,23 @@ klicken (oder Rechtsklick › Als M3U8 exportieren).
 - In Rekordbox: Playlist anlegen › Rechtsklick › *Playlist importieren* › `.m3u8` wählen
   (oder die Datei einfach in die Playlist-Spalte ziehen).
 
+**CSV-Tabelle** (zum Auswerten in Excel, LibreOffice, Google Tabellen): enthält die angezeigte Liste mit Interpret,
+Titel, Jahr, Genre, Dauer, BPM, Key, Energy, den Übergängen, Kommentar, Album und Pfad. Excel öffnet sie per
+Doppelklick mit richtigen Spalten und Umlauten. Auch per Rechtsklick in der Titelliste › *Liste als CSV-Tabelle speichern …*
+
 ---
 
 ## 9. Bildschirm und Bedienung
+
+- **Hell oder dunkel:** oben rechts auf Sonne bzw. Mond klicken. Die Wahl bleibt gespeichert.
+- **Hilfe:** oben rechts „Hilfe“ oder **F1**. Dort steht alles zum Nachlesen, mit Suche.
 
 | Taste | Wirkung |
 |---|---|
 | **Strg + Plus / Strg + Minus** (oder Strg + Mausrad) | alles größer oder kleiner (für 14″ oder 32″) |
 | **Strg + 0** | Zoom zurück auf 100 % |
 | **Strg + F** | in die Suche springen |
+| **F1** | Hilfe öffnen |
 | **Strg + K** | Camelot-Rad groß zeigen / ausblenden |
 | **Strg + Enter** | markierten Titel abspielen |
 

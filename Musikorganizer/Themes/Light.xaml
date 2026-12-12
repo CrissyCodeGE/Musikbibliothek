@@ -1,0 +1,58 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Helles Design: warmes Cremeweiß mit dunkler Schrift -->
+    <Color x:Key="WindowColor">#F4F1EC</Color>
+    <SolidColorBrush x:Key="WindowBg" Color="#F4F1EC"/>
+    <SolidColorBrush x:Key="PanelBg" Color="#FBF9F5"/>
+    <SolidColorBrush x:Key="SidebarBg" Color="#ECE8E1"/>
+    <SolidColorBrush x:Key="GridBg" Color="#FFFDF9"/>
+    <SolidColorBrush x:Key="HeaderBg" Color="#EFEBE4"/>
+    <SolidColorBrush x:Key="InputBg" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="HoverBg" Color="#E4DFD6"/>
+    <SolidColorBrush x:Key="LineBrush" Color="#D3CDC3"/>
+    <SolidColorBrush x:Key="GridLineBrush" Color="#ECE7DF"/>
+    <SolidColorBrush x:Key="TextBrush" Color="#2A2724"/>
+    <SolidColorBrush x:Key="MutedText" Color="#6E665C"/>
+    <SolidColorBrush x:Key="GreyedText" Color="#ADA69C"/>
+    <SolidColorBrush x:Key="DisabledText" Color="#A39C93"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#4F8A63"/>
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="#3F7553"/>
+    <SolidColorBrush x:Key="AccentLightBrush" Color="#DCEBDF"/>
+    <SolidColorBrush x:Key="SelectionBg" Color="#CFE3D5"/>
+    <SolidColorBrush x:Key="OnAccentText" Color="#FFFFFF"/>
+    <SolidColorBrush x:Key="FolderBrush" Color="#B8892F"/>
+    <SolidColorBrush x:Key="NoteBrush" Color="#4F8A63"/>
+    <SolidColorBrush x:Key="OrangeBrush" Color="#C8692A"/>
+    <SolidColorBrush x:Key="JumpBg" Color="#F7D9D4"/>
+    <SolidColorBrush x:Key="JumpText" Color="#B23A2B"/>
+    <SolidColorBrush x:Key="WarnCellBg" Color="#F8E6C6"/>
+    <SolidColorBrush x:Key="WarnCellText" Color="#8A5A10"/>
+    <SolidColorBrush x:Key="WarnBadgeBg" Color="#F3E2C2"/>
+    <SolidColorBrush x:Key="MissingText" Color="#B5473A"/>
+    <SolidColorBrush x:Key="ScrollThumbBg" Color="#C9C2B7"/>
+    <SolidColorBrush x:Key="ScrollThumbHover" Color="#B1A99C"/>
+    <SolidColorBrush x:Key="ScrollThumbPressed" Color="#9A9285"/>
+    <SolidColorBrush x:Key="SliderTrackBg" Color="#D6D0C6"/>
+    <SolidColorBrush x:Key="ToolTipBg" Color="#FFFDF9"/>
+    <SolidColorBrush x:Key="SetZoneBg" Color="#E3DED5"/>
+    <SolidColorBrush x:Key="MinBufferZoneBg" Color="#F1DCC6"/>
+    <SolidColorBrush x:Key="RestBufferZoneBg" Color="#EEE3CF"/>
+    <SolidColorBrush x:Key="BadgeNeutralBg" Color="#E4DFD6"/>
+    <SolidColorBrush x:Key="BadgeNeutralText" Color="#5E574E"/>
+    <SolidColorBrush x:Key="BadgeOkBg" Color="#DCEBDF"/>
+    <SolidColorBrush x:Key="BadgeOkText" Color="#2F6A45"/>
+    <SolidColorBrush x:Key="BadgeWarnBg" Color="#F3E2C2"/>
+    <SolidColorBrush x:Key="BadgeWarnText" Color="#8A5A10"/>
+
+    <!-- Systemfarben überschreiben (z. B. Auswahl in der Seitenleiste) -->
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#CFE3D5"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#2A2724"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#E2E6E0"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#2A2724"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlTextBrushKey}" Color="#2A2724"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowTextBrushKey}" Color="#2A2724"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.WindowBrushKey}" Color="#FFFDF9"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.GrayTextBrushKey}" Color="#A39C93"/>
+    <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="#FBF9F5"/>
+</ResourceDictionary>

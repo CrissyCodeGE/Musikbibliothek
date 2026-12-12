@@ -1,0 +1,139 @@
+# Erste Schritte
+Der Musikorganizer hilft dir, gute Playlisten für DJ-Sets zu bauen und dabei zu lernen, welche Titel gut zusammenpassen.
+**In drei Schritten zur ersten Playlist:**
+- **Musik wählen:** links unter „Dieser PC“ einen Ordner mit deiner Musik anklicken.
+- **Playlist anlegen:** unten links auf „+ Playlist“ klicken.
+- **Titel hineinlegen:** Titel markieren › Rechtsklick › „Zu Playlist hinzufügen“, oder Dateien aus dem Windows-Explorer auf die Playlist ziehen.
+In der Playlist zeigt dir das Programm dann, ob BPM, Key und Energy gut zusammenpassen.
+**Wichtig:** Der Musikorganizer verändert, verschiebt oder löscht niemals deine Musikdateien. Er liest sie nur.
+
+# Musik finden: Dieser PC, USB, NAS
+Oben links unter **Bibliothek** steht **Dieser PC**. Darunter findest du deinen Windows-Ordner **Musik** und alle **Laufwerke**: Festplatten, USB-Sticks und verbundene Netzlaufwerke (z. B. ein NAS als Laufwerk Z:).
+- Über den kleinen Pfeil klappst du Ordner und Unterordner auf, wie im Explorer.
+- **Ordner anklicken:** Rechts erscheinen alle Musikdateien darin (MP3, FLAC, WAV, AIFF, M4A, OGG …).
+- **„Mit Unterordnern“** (oben rechts) zeigt auch die Musik aus allen Unterordnern.
+- Beim ersten Öffnen großer Ordner dauert das Lesen einen Moment. Danach merkt sich das Programm alles, und der Ordner ist sofort da.
+**NAS ohne Laufwerksbuchstaben:** Rechtsklick auf **Netzwerk & Favoriten** › „Netzwerkpfad eingeben …“, z. B. \\NAS\Musik.
+**Ordner merken:** Rechtsklick auf einen Ordner › „Zu Favoriten hinzufügen“.
+**USB-Platte eingesteckt?** Rechtsklick auf „Dieser PC“ › „Laufwerke aktualisieren“.
+
+# iTunes (nur wenn du es nutzt)
+iTunes ist nicht nötig. Wer es nutzt, kann seine iTunes-Bibliothek zusätzlich einlesen:
+- Oben **„iTunes-XML öffnen …“** klicken und die Datei „iTunes Library.xml“ wählen.
+- In iTunes muss dafür unter Bearbeiten › Einstellungen › Erweitert die XML-Freigabe eingeschaltet sein, oder du exportierst sie über Datei › Mediathek › Mediathek exportieren …
+- Nach Änderungen in iTunes: **„Neu einlesen“**.
+iTunes wird nur gelesen, dort ändert sich nichts.
+
+# BPM, Key, Energy und Kommentar
+Diese Werte kommen aus den Musikdateien, meist von **Mixed In Key**. Mixed In Key schreibt z. B. „124 - 8A - 6“ in den Kommentar: BPM 124, Key 8A, Energy 6.
+- **BPM** = Tempo (Schläge pro Minute)
+- **Key** = Tonart im Camelot-System (1A bis 12B)
+- **Energy** = Energie des Titels von 1 (ruhig) bis 10 (sehr energiegeladen)
+- **Kommentar** = der vollständige Text aus der Datei
+**BPM, Key und Energy kannst du im Programm nicht verändern.** So bleiben sie immer genau so, wie Mixed In Key sie ermittelt hat. Soll ein Wert anders sein, analysiere den Titel in Mixed In Key neu.
+Den **Kommentar** kann man auf Wunsch bearbeiten: Rechtsklick in der Titelliste › „Kommentar bearbeiten erlauben“. Das wird nur im Programm gespeichert, nie in der Datei.
+
+# Spalten und Suche
+**Sortieren:** Klick auf eine Spaltenüberschrift sortiert aufsteigend, ein zweiter Klick absteigend. Klick auf „#“ stellt die Reihenfolge der Playlist wieder her.
+**Spalten ein- und ausblenden:** Rechtsklick auf eine Spaltenüberschrift. Jahr, Kommentar, Genre, Album und Pfad lassen sich an- und abhaken.
+**Suche** (oben rechts oder Strg + F): sucht in Interpret, Titel, Album, Genre und Jahr.
+- Mehrere Wörter grenzen ein: „Deep House 2019“ findet Deep-House-Titel aus 2019.
+- Ein Jahr muss vollständig sein: „2019“, nicht „19“.
+
+# Richtwerte – deine Lernhilfe
+Oben in der Leiste stehen die **Richtwerte**:
+- **BPM** (z. B. 110–130): Titel außerhalb dieser Range werden ausgegraut.
+- **Energy** (z. B. 4–10): Titel mit zu wenig Energie werden ausgegraut. Unter 4 ist es meist zu ruhig für die Tanzfläche.
+- **„Ausgegraute ausblenden“** zeigt nur passende Titel. Es wird nichts gelöscht.
+Die Zahlen kannst du jederzeit ändern oder die Haken abschalten. Das kleine „?“ daneben erklärt alles kurz.
+
+# Übergänge: BPM, Energy und Key
+In deinen eigenen Playlists vergleicht das Programm jeden Titel mit dem vorherigen:
+- **Δ BPM:** der Tempo-Sprung, z. B. +3 oder −7. Über 5 BPM wird er rot markiert, weil der Übergang sonst holprig wird.
+- **Δ Energy:** der Energie-Sprung. Über 2 wird er markiert, weil die Stimmung sonst zu plötzlich kippt.
+- **Key-Übergang:** ✓ heißt, die Tonart passt zum vorherigen Titel. ✗ heißt, sie passt nicht.
+Fährst du mit der Maus über eine markierte Zelle, steht dort die Erklärung, bei ✗ auch, welche Keys gepasst hätten.
+Oben in der Set-Planung siehst du zusammengefasst, wie viele große Sprünge und unpassende Übergänge es gibt.
+
+# Das Camelot-Rad
+Das kleine runde Bild oben in der Leiste ist das **Camelot-Rad**. Ein Klick darauf (oder Strg + K) zeigt es groß.
+**So liest du es:** Ein Übergang passt harmonisch, wenn der nächste Titel
+- **den gleichen Key** hat (8A → 8A),
+- **eine Zahl weiter oder zurück** liegt, mit gleichem Buchstaben (8A → 9A oder 7A, auch 12 ↔ 1),
+- **die gleiche Zahl mit dem anderen Buchstaben** hat (8A → 8B, Moll ↔ Dur).
+A steht für Moll, B für Dur.
+
+# Set-Planung
+Bei jeder eigenen Playlist steht oben ein Balken:
+- wie viele **Titel** schon drin sind und wie viel **Spielzeit** sie haben,
+- das **Ziel:** Set-Länge (z. B. 2 Stunden) plus Puffer (z. B. 1 Stunde, mindestens 30 Minuten),
+- **wie viel noch fehlt**, auch als ungefähre Zahl von Titeln.
+Set-Länge und Puffer kannst du für jede Playlist selbst eintragen.
+
+# Eigene Ordner und Playlists
+Unter dem Strich in der Seitenleiste stehen deine eigenen **Ordner** (goldenes Ordnersymbol) und **Playlists** (grüne Note ♫).
+- **Neu:** unten links „+ Ordner“ bzw. „+ Playlist“. Ist ein Ordner ausgewählt, entsteht das Neue darin.
+- **Titel hinzufügen:** Rechtsklick › „Zu Playlist hinzufügen“, Rechtsklick auf einen Ordner bei „Dieser PC“, aus dem Explorer ziehen oder oben „Dateien hinzufügen …“.
+- **Reihenfolge ändern:** Alt + ↑ / Alt + ↓ oder Rechtsklick › Nach oben / Nach unten.
+- **Entfernen:** Entf. Der Titel verschwindet nur aus der Playlist, die Datei bleibt.
+- **Umbenennen:** F2. Außerdem per Rechtsklick: Verschieben, Duplizieren, Löschen.
+Doppelte Titel werden erkannt und nicht zweimal aufgenommen.
+
+# Abschließen und Löschen
+- **🔒 Abschließen:** Eine abgeschlossene Playlist kann nicht mehr verändert, umbenannt oder gelöscht werden. Ein abgeschlossener Ordner schützt alles, was darin liegt.
+- **Freigeben:** macht sie wieder bearbeitbar.
+- **Löschen** fragt immer vorher nach. Gelöscht wird nur die Playlist im Programm, nie die Musik.
+Die Knöpfe stehen oben rechts, wenn eine eigene Playlist oder ein Ordner ausgewählt ist.
+
+# Playlists einladen (Import)
+Unten links **„Import“**: lädt .m3u8- oder .m3u-Playlists, z. B. aus Rekordbox oder von früheren Exporten. Mehrere auf einmal gehen auch.
+BPM, Key und Energy kommen aus den Dateien bzw. aus iTunes. Nicht gefundene Dateien erscheinen rot und kursiv.
+
+# Exportieren für DJ-Player und Rekordbox
+Oben rechts auf **„Exportieren …“** klicken und **„Als M3U8-Playlist“** wählen. Das geht bei deinen eigenen Playlists, bei **iTunes-Playlisten** und bei Ordnern auf dem PC. Bei einem eigenen Ordner wird jede Playlist darin eine eigene Datei.
+Bei iTunes-Playlisten geht es auch per Rechtsklick in der Seitenleiste.
+Das Format .m3u8 lesen Rekordbox, Serato, Traktor, VirtualDJ, Mixxx, VLC und die meisten DJ-Player. Geschrieben wird nur die Playlist-Datei, die Musik bleibt, wo sie ist.
+
+# CSV-Tabelle zum Auswerten
+Jede Liste lässt sich als **CSV-Tabelle** speichern, z. B. zum Auswerten in Excel, LibreOffice oder Google Tabellen.
+- **Rechtsklick in der Titelliste** › „Liste als CSV-Tabelle speichern …“: speichert genau das, was gerade angezeigt wird, mit Sortierung und Suche.
+- Oben rechts **„Exportieren …“** › „Als CSV-Tabelle“, bei eigenen Playlists, iTunes-Playlisten und Ordnern.
+- **Rechtsklick auf eine eigene Playlist oder eine iTunes-Playlist** › „Als CSV-Tabelle exportieren …“.
+Die Tabelle enthält Nr, Interpret, Titel, Jahr, Genre, Dauer, BPM, Key, Energy, die Übergänge (Δ BPM, Key-Übergang, Δ Energy), Kommentar, Album und Pfad. Excel öffnet sie per Doppelklick mit richtigen Spalten und Umlauten.
+
+# Anhören und Soundkarte
+- **Doppelklick** auf einen Titel spielt ihn ab, danach geht es mit dem nächsten weiter.
+- **Leertaste:** Pause / weiter.
+- **⏮** springt zuerst an den Anfang des Titels, ein zweiter Klick zum vorherigen. **⏭** spielt den nächsten.
+- **🔀 Shuffle** spielt zufällig.
+**Soundkarte wählen:** unten rechts neben der Lautstärke auf das Lautsprecher-Symbol klicken und die gewünschte Soundkarte auswählen, z. B. Kopfhörer oder ein USB-Audio-Interface. Ein laufender Titel spielt dann an derselben Stelle auf der neuen Soundkarte weiter. Ist die gewählte Soundkarte nicht angeschlossen, nimmt das Programm automatisch die Windows-Standard-Soundkarte.
+
+# Hell oder dunkel, Größe
+- **Hell / dunkel:** oben rechts auf die Sonne bzw. den Mond klicken. Das Programm merkt sich deine Wahl.
+- **Größer / kleiner:** Strg + Plus / Strg + Minus oder Strg + Mausrad. Strg + 0 setzt zurück.
+Fenstergröße und Zoom werden beim Beenden gemerkt.
+
+# Tastenkürzel
+- **F1** – diese Hilfe
+- **Doppelklick** oder **Strg + Enter** – Titel abspielen
+- **Leertaste** – Pause / weiter
+- **Strg + F** – Suche
+- **Strg + K** – Camelot-Rad groß zeigen
+- **Strg + Plus / Minus / 0** – größer / kleiner / zurück
+- **Alt + ↑ / ↓** – Titel in der Playlist verschieben
+- **Entf** – Titel aus der Playlist entfernen (bzw. Playlist löschen, in der Seitenleiste)
+- **F2** – Playlist oder Ordner umbenennen
+
+# Deine Daten und Sicherung
+Alles, was du im Programm anlegst, liegt in deinem Windows-Benutzerordner unter **%AppData%\Musikorganizer** (in die Adresszeile des Explorers eintippen).
+- **meine-daten.json** – deine Ordner, Playlists und Einstellungen
+- **meine-daten.bak.json** – automatische Sicherung des vorherigen Stands
+- **datei-cache.json** – gemerkte Angaben aus den Musikdateien (darf gelöscht werden)
+**Sichern oder auf einen anderen PC mitnehmen:** einfach diesen Ordner kopieren.
+
+# Wenn etwas nicht klappt
+- **Titel rot und kursiv:** Die Datei wurde nicht gefunden, vielleicht verschoben oder das NAS ist aus.
+- **BPM, Key oder Energy fehlen:** Der Titel wurde noch nicht mit Mixed In Key analysiert.
+- **Ordner bleibt leer:** Liegen dort wirklich Musikdateien? Sonst „Mit Unterordnern“ anhaken.
+- **Kein Ton:** Lautstärke prüfen und unten rechts die richtige Soundkarte wählen.
+- **Fehlermeldung:** Das Programm läuft weiter, deine Playlists sind gespeichert. Die Details stehen in %AppData%\Musikorganizer\fehlerprotokoll.txt.
