@@ -33,6 +33,14 @@ public sealed class Track : Observable
 
     public string DurationText => FormatDuration(TotalTimeMs);
 
+    /// <summary>Suche: kommt das Wort in Interpret, Titel, Album oder Genre vor – oder ist es das Jahr?</summary>
+    public bool MatchesSearch(string term)
+    {
+        const StringComparison ic = StringComparison.CurrentCultureIgnoreCase;
+        return Artist.Contains(term, ic) || Title.Contains(term, ic) || Album.Contains(term, ic) ||
+               Genre.Contains(term, ic) || YearText == term;
+    }
+
     // ---------- BPM ----------
     private int? _bpm;
     public int? Bpm

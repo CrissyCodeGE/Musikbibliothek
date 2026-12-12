@@ -49,6 +49,7 @@ public sealed class RowComparer : IComparer
             "Track.Artist" => Str(t.Artist),
             "Track.Title" => Str(t.Title),
             "Track.Album" => Str(t.Album),
+            "Track.Genre" => Str(t.Genre),
             "Track.Comment" => Str(t.Comment),
             "Track.FilePath" => Str(t.FilePath),
             "Track.Year" => t.Year,

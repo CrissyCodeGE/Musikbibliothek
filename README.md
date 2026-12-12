@@ -162,6 +162,7 @@ Programm **nur in seinen eigenen Daten**, die Musikdatei bleibt unverändert.
 |---|---|
 | **#** | Position (in eigenen Playlists: die Reihenfolge im Set) |
 | **Interpret, Titel, Jahr, Dauer** | aus der Datei bzw. iTunes |
+| **Genre** | Musikrichtung aus der Datei bzw. iTunes (z. B. von bpm-tunes oder OneTagger) |
 | **BPM** | Tempo |
 | **Δ BPM** | Tempo-Sprung zum vorherigen Titel, z. B. `+3` oder `−7` (nur in eigenen Playlists) |
 | **Key** | Tonart im Camelot-System (1A … 12B) |
@@ -170,7 +171,7 @@ Programm **nur in seinen eigenen Daten**, die Musikdatei bleibt unverändert.
 | **Δ Energy** | Energie-Sprung zum vorherigen Titel (nur in eigenen Playlists) |
 | **Kommentar, Album, Pfad** | vollständiger Kommentar (z. B. `124 - 8A - 6`), Album, Speicherort der Datei |
 
-**Spalten ein- und ausblenden:** Rechtsklick auf eine Spaltenüberschrift. *Jahr, Kommentar, Album* und *Pfad* lassen
+**Spalten ein- und ausblenden:** Rechtsklick auf eine Spaltenüberschrift. *Jahr, Kommentar, Genre, Album* und *Pfad* lassen
 sich dort an- und abhaken. Damit die Liste übersichtlich bleibt, sind **Album und Pfad ab Werk ausgeblendet**.
 „Standard wiederherstellen“ setzt das zurück.
 
@@ -178,7 +179,8 @@ sich dort an- und abhaken. Damit die Liste übersichtlich bleibt, sind **Album u
 Richtung. Leere Werte stehen immer unten. Keys werden musikalisch sortiert (1A, 1B, 2A …), nicht alphabetisch.
 Ein Klick auf **#** stellt die Set-Reihenfolge wieder her.
 
-**Suche** (Strg + F): findet Titel nach Interpret und Titel. Mehrere Wörter grenzen die Suche weiter ein.
+**Suche** (Strg + F): sucht in **Interpret, Titel, Album, Genre und Jahr**. Mehrere Wörter grenzen die Suche ein:
+`Deep House 2019` findet alle Deep-House-Titel aus 2019. Ein Jahr muss vollständig eingegeben werden (`2019`, nicht `19`).
 
 ### 4.5 Lernhilfen: Richtwerte und Sprünge
 

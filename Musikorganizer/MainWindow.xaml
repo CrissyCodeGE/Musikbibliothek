@@ -254,11 +254,12 @@
                 </Border>
 
                 <!-- Suche -->
-                <Grid DockPanel.Dock="Right" Width="250" VerticalAlignment="Center">
-                    <TextBox x:Name="SearchBox" Padding="26,4,6,4" TextChanged="Search_TextChanged"/>
+                <Grid DockPanel.Dock="Right" Width="290" VerticalAlignment="Center">
+                    <TextBox x:Name="SearchBox" Padding="26,4,6,4" TextChanged="Search_TextChanged"
+                             ToolTip="Sucht in Interpret, Titel, Album, Genre und Jahr. Mehrere Wörter grenzen ein, z. B. „Deep House 2019“. (Strg + F)"/>
                     <TextBlock Text="&#xE71E;" FontFamily="{StaticResource IconFont}" Foreground="{StaticResource MutedText}"
                                Margin="8,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
-                    <TextBlock x:Name="SearchPlaceholder" Text="Interpret oder Titel suchen" Foreground="{StaticResource GreyedText}"
+                    <TextBlock x:Name="SearchPlaceholder" Text="Interpret, Titel, Jahr, Album, Genre …" Foreground="{StaticResource GreyedText}"
                                Margin="27,0,0,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
                 </Grid>
             </DockPanel>
@@ -684,6 +685,7 @@
                         <DataGridTextColumn x:Name="EnergyJumpColumn" Header="Δ Energy" Binding="{Binding EnergyJumpText}" IsReadOnly="True" CanUserSort="False"
                                             Width="72" CellStyle="{StaticResource EnergyJumpCell}" ElementStyle="{StaticResource CenterText}" Visibility="Collapsed"/>
                         <DataGridTextColumn x:Name="CommentColumn" EditingElementStyle="{StaticResource CellEditBox}" Header="Kommentar" IsReadOnly="True" Binding="{Binding Track.Comment}" SortMemberPath="Track.Comment" Width="240"/>
+                        <DataGridTextColumn x:Name="GenreColumn" Header="Genre" Binding="{Binding Track.Genre}" SortMemberPath="Track.Genre" IsReadOnly="True" Width="130"/>
                         <DataGridTextColumn x:Name="AlbumColumn" Header="Album" Binding="{Binding Track.Album}" SortMemberPath="Track.Album" IsReadOnly="True" Width="160"/>
                         <DataGridTextColumn x:Name="PathColumn" Header="Pfad" Binding="{Binding Track.FilePath}" SortMemberPath="Track.FilePath" IsReadOnly="True" Width="320"/>
                     </DataGrid.Columns>

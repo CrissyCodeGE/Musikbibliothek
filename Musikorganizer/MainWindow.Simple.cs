@@ -17,6 +17,7 @@ public partial class MainWindow
     {
         yield return ("Jahr", YearColumn);
         yield return ("Kommentar", CommentColumn);
+        yield return ("Genre", GenreColumn);
         yield return ("Album", AlbumColumn);
         yield return ("Pfad", PathColumn);
     }

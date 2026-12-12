@@ -319,12 +319,9 @@ public partial class MainWindow : Window
     {
         if (o is not TrackRow r) return false;
         if (HideGreyedCheck.IsChecked == true && r.Track.IsGreyedOut) return false;
+        // Jedes Suchwort muss irgendwo vorkommen: Interpret, Titel, Album, Genre oder Jahr
         foreach (var term in _searchTerms)
-        {
-            if (r.Track.Artist.Contains(term, StringComparison.CurrentCultureIgnoreCase)) continue;
-            if (r.Track.Title.Contains(term, StringComparison.CurrentCultureIgnoreCase)) continue;
-            return false;
-        }
+            if (!r.Track.MatchesSearch(term)) return false;
         return true;
     }
 

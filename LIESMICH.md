@@ -172,7 +172,10 @@ dabei nichts.
 
 ## 6. Titel in deine Set-Playlists übernehmen
 
-**Spalten:** Rechtsklick auf eine Spaltenüberschrift blendet *Jahr, Kommentar, Album* und *Pfad* ein oder aus.
+**Spalten:** Rechtsklick auf eine Spaltenüberschrift blendet *Jahr, Kommentar, Genre, Album* und *Pfad* ein oder aus.
+
+**Suche** (Strg + F, oben rechts): sucht in Interpret, Titel, Album, Genre und Jahr. Mehrere Wörter grenzen ein,
+z. B. `Deep House 2019`.
 Album und Pfad sind ab Werk ausgeblendet, damit die Liste übersichtlich bleibt.
 
 **Willkommen:** Solange links nichts ausgewählt ist, zeigt das Programm die drei Schritte zur ersten Playlist,
