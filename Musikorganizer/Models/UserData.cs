@@ -13,7 +13,8 @@ public sealed class UserData
 
     public ObservableCollection<OwnItem> Items { get; set; } = new();
 
-    /// <summary>Im Programm geänderte BPM/Tonart/Energy/Kommentare, nach iTunes Persistent ID.</summary>
+    /// <summary>Im Programm geänderte Kommentare (eigene Notizen), nach Titel-ID.
+    /// BPM/Tonart/Energy aus älteren Versionen werden nicht mehr verwendet.</summary>
     public Dictionary<string, TrackOverride> Overrides { get; set; } = new();
 
     // Richtwerte zum Lernen
@@ -34,6 +35,10 @@ public sealed class UserData
     // Player
     public double Volume { get; set; } = 0.8;
     public bool Shuffle { get; set; }
+
+    /// <summary>Kommentar (eigene Notiz) im Programm bearbeiten dürfen. Ab Werk aus: der Kommentar bleibt so,
+    /// wie Mixed In Key ihn geschrieben hat. Wer möchte, schaltet es per Rechtsklick in der Titelliste ein.</summary>
+    public bool AllowCommentEdit { get; set; }
 
     // Fenster & Darstellung (Laptop / großer Monitor)
     public double Zoom { get; set; } = 1.0;

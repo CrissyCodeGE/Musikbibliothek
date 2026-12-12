@@ -61,8 +61,13 @@ Das Programm liest daraus automatisch:
 | Kommentar | was **nach** dem Mixed-In-Key-Teil steht, also deine eigene Notiz |
 | Jahr, Titel, Interpret, Dauer | aus iTunes (z. B. von bpm-tunes gepflegt) |
 
-BPM, Key, Energy und Kommentar kannst du im Programm direkt in der Zelle ändern
-(anklicken, tippen, Enter). Das wird **nur im Programm** gespeichert, nicht in iTunes.
+**BPM, Key und Energy sind schreibgeschützt.** Sie kommen immer genau so, wie Mixed In Key sie in die Datei
+geschrieben hat, und lassen sich im Programm nicht verändern. Soll ein Wert anders sein: den Titel in
+Mixed In Key neu analysieren und danach „Neu einlesen“ bzw. den Ordner neu öffnen.
+
+Auch der **Kommentar** ist ab Werk schreibgeschützt. Wer eigene Notizen eintragen möchte, schaltet das per
+**Rechtsklick in der Titelliste › „Kommentar bearbeiten erlauben“** ein (anklicken, F2 oder lostippen, Enter).
+Das wird **nur im Programm** gespeichert, nicht in iTunes und nicht in der Datei.
 
 ---
 
@@ -139,8 +144,8 @@ Erkannt werden **MP3, FLAC, WAV, AIFF, M4A/AAC, OGG, Opus, WMA**.
   Ändert sich eine Datei (z. B. neu mit Mixed In Key analysiert), wird sie automatisch neu gelesen.
 - Hat ein Titel keine Tags, nimmt das Programm Interpret und Titel aus dem Dateinamen
   (`Interpret - Titel.mp3`).
-- Sortieren, Suche, Richtwerte (ausgegraut), Abspielen und BPM/Key/Energy ändern funktionieren genauso wie bei
-  iTunes. Geänderte Werte speichert das Programm nur für sich, **die Musikdatei bleibt unverändert**.
+- Sortieren, Suche, Richtwerte (ausgegraut), Abspielen und eigene Notizen im Kommentar funktionieren genauso wie bei
+  iTunes. Eigene Notizen speichert das Programm nur für sich, **die Musikdatei bleibt unverändert**.
 
 **In eine Playlist holen** – drei Wege:
 1. Titel markieren › **Rechtsklick › Zu Playlist hinzufügen**.
@@ -292,7 +297,7 @@ Fenstergröße, Position, Zoom, Lautstärke und Richtwerte merkt sich das Progra
 
 | Datei | Inhalt |
 |---|---|
-| `meine-daten.json` | deine Ordner, Playlists, Richtwerte, geänderte Werte |
+| `meine-daten.json` | deine Ordner, Playlists, Richtwerte, eigene Notizen (Kommentar) |
 | `meine-daten.bak.json` | automatische Sicherung des vorherigen Stands |
 | `datei-cache.json` | gemerkte Tags deiner Musikdateien (nur zur Beschleunigung, darf gelöscht werden) |
 | `fehlerprotokoll.txt` | nur falls einmal ein Fehler auftritt |

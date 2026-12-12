@@ -4,10 +4,10 @@ using Musikorganizer.Services;
 namespace Musikorganizer.Models;
 
 /// <summary>
-/// Ein Musiktitel. Interpret, Titel, Dauer und Pfad kommen aus der iTunes-XML und sind fest.
-/// BPM, Tonart, Energy und Kommentar starten mit den Werten aus der XML und können im
-/// Programm geändert werden – gespeichert wird das nur in den eigenen Programmdaten,
-/// nie in der iTunes-XML und nie in der Musikdatei.
+/// Ein Musiktitel aus der iTunes-XML oder einer Musikdatei.
+/// Interpret, Titel, Dauer, Pfad sowie BPM, Tonart und Energy sind fest (schreibgeschützt).
+/// Nur der Kommentar (eigene Notiz) kann im Programm geändert werden – gespeichert wird das
+/// nur in den eigenen Programmdaten, nie in der iTunes-XML und nie in der Musikdatei.
 /// </summary>
 public sealed class Track : Observable
 {

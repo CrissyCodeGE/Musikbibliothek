@@ -96,6 +96,7 @@ public partial class MainWindow : Window
         VolumeSlider.Value = _data.Volume;
         _player.Volume = (float)_data.Volume;
         ShuffleToggle.IsChecked = _data.Shuffle;
+        CommentColumn.IsReadOnly = !_data.AllowCommentEdit;
         _queue.SetShuffle(_data.Shuffle);
 
         _initializing = false;
@@ -213,10 +214,10 @@ public partial class MainWindow : Window
     {
         if (t.PersistentId.Length == 0) return;
         if (!_data.Overrides.TryGetValue(t.PersistentId, out var o)) return;
-        t.Bpm = o.Bpm;
-        t.Key = o.Key ?? "";
-        t.Energy = o.Energy;
-        t.Comment = o.Comment ?? "";
+        // BPM, Key und Energy sind schreibgeschützt: immer die Werte aus Datei bzw. iTunes (Mixed In Key).
+        // Früher im Programm geänderte Werte werden nicht mehr verwendet – nur die eigene Notiz.
+        // Eigene Notizen nur, wenn das Bearbeiten erlaubt ist – sonst bleibt der Kommentar wie von Mixed In Key.
+        if (_data.AllowCommentEdit && o.Comment != null) t.Comment = o.Comment;
     }
 
     private void StoreOverride(Track t)
@@ -225,7 +226,7 @@ public partial class MainWindow : Window
         if (t.MatchesXml)
             _data.Overrides.Remove(t.PersistentId);
         else
-            _data.Overrides[t.PersistentId] = new TrackOverride { Bpm = t.Bpm, Key = t.Key, Energy = t.Energy, Comment = t.Comment };
+            _data.Overrides[t.PersistentId] = new TrackOverride { Comment = t.Comment }; // nur die eigene Notiz
         Save();
     }
 
@@ -960,6 +961,22 @@ public partial class MainWindow : Window
 
         menu.Items.Add(new Separator());
         menu.Items.Add(MakeItem("Im Explorer anzeigen", () => ShowInExplorer(rows[0].Track), rows[0].Track.FilePath.Length > 0, "\uE838"));
+
+        // Kommentar-Bearbeitung: ab Werk aus (BPM, Key und Energy sind immer schreibgeschützt)
+        menu.Items.Add(new Separator());
+        var allow = MakeItem("Kommentar bearbeiten erlauben", () =>
+        {
+            _data.AllowCommentEdit = !_data.AllowCommentEdit;
+            CommentColumn.IsReadOnly = !_data.AllowCommentEdit;
+            Save();
+            ShowMessage(_data.AllowCommentEdit
+                ? "Kommentar ist jetzt bearbeitbar (Zelle anklicken, F2). Gespeichert wird nur im Programm, nie in der Datei."
+                : "Kommentar ist jetzt schreibgeschützt.");
+        }, true);
+        allow.IsCheckable = true;
+        allow.IsChecked = _data.AllowCommentEdit;
+        allow.ToolTip = "BPM, Key und Energy bleiben immer so, wie Mixed In Key sie liefert.";
+        menu.Items.Add(allow);
     }
 
     /// <summary>Baut das Untermenü mit Ordnern/Playlists. Gibt die Anzahl der Playlists zurück.</summary>

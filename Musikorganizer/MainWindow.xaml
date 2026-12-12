@@ -633,19 +633,19 @@
                         <DataGridTextColumn Header="Titel" Binding="{Binding Track.Title}" SortMemberPath="Track.Title" IsReadOnly="True" Width="240"/>
                         <DataGridTextColumn Header="Jahr" Binding="{Binding Track.YearText}" SortMemberPath="Track.Year" IsReadOnly="True" Width="52" ElementStyle="{StaticResource CenterText}"/>
                         <DataGridTextColumn Header="Dauer" Binding="{Binding Track.DurationText}" SortMemberPath="Track.TotalTimeMs" IsReadOnly="True" Width="60" ElementStyle="{StaticResource RightText}"/>
-                        <DataGridTextColumn EditingElementStyle="{StaticResource CellEditBox}" Header="BPM" Binding="{Binding Track.BpmText}" SortMemberPath="Track.Bpm" Width="58"
+                        <DataGridTextColumn Header="BPM" IsReadOnly="True" Binding="{Binding Track.BpmText}" SortMemberPath="Track.Bpm" Width="58"
                                             CellStyle="{StaticResource BpmCell}" ElementStyle="{StaticResource CenterText}"/>
                         <DataGridTextColumn x:Name="JumpColumn" Header="Δ BPM" Binding="{Binding JumpText}" IsReadOnly="True" CanUserSort="False"
                                             Width="62" CellStyle="{StaticResource JumpCell}" ElementStyle="{StaticResource CenterText}" Visibility="Collapsed"/>
-                        <DataGridTextColumn EditingElementStyle="{StaticResource CellEditBox}" Header="Key" Binding="{Binding Track.Key}" SortMemberPath="Track.KeySortValue" Width="58"
+                        <DataGridTextColumn Header="Key" IsReadOnly="True" Binding="{Binding Track.Key}" SortMemberPath="Track.KeySortValue" Width="58"
                                             ElementStyle="{StaticResource CenterText}"/>
                         <DataGridTextColumn x:Name="KeyStepColumn" Header="Key-Übergang" Binding="{Binding KeyStepText}" IsReadOnly="True" CanUserSort="False"
                                             Width="100" CellStyle="{StaticResource KeyStepCell}" ElementStyle="{StaticResource CenterText}" Visibility="Collapsed"/>
-                        <DataGridTextColumn EditingElementStyle="{StaticResource CellEditBox}" Header="Energy" Binding="{Binding Track.EnergyText}" SortMemberPath="Track.Energy" Width="62"
+                        <DataGridTextColumn Header="Energy" IsReadOnly="True" Binding="{Binding Track.EnergyText}" SortMemberPath="Track.Energy" Width="62"
                                             CellStyle="{StaticResource EnergyCell}" ElementStyle="{StaticResource CenterText}"/>
                         <DataGridTextColumn x:Name="EnergyJumpColumn" Header="Δ Energy" Binding="{Binding EnergyJumpText}" IsReadOnly="True" CanUserSort="False"
                                             Width="72" CellStyle="{StaticResource EnergyJumpCell}" ElementStyle="{StaticResource CenterText}" Visibility="Collapsed"/>
-                        <DataGridTextColumn EditingElementStyle="{StaticResource CellEditBox}" Header="Kommentar" Binding="{Binding Track.Comment}" SortMemberPath="Track.Comment" Width="240"/>
+                        <DataGridTextColumn x:Name="CommentColumn" EditingElementStyle="{StaticResource CellEditBox}" Header="Kommentar" IsReadOnly="True" Binding="{Binding Track.Comment}" SortMemberPath="Track.Comment" Width="240"/>
                         <DataGridTextColumn Header="Album" Binding="{Binding Track.Album}" SortMemberPath="Track.Album" IsReadOnly="True" Width="160"/>
                         <DataGridTextColumn Header="Pfad" Binding="{Binding Track.FilePath}" SortMemberPath="Track.FilePath" IsReadOnly="True" Width="320"/>
                     </DataGrid.Columns>

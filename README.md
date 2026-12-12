@@ -143,8 +143,14 @@ Außerdem liest er die üblichen Tag-Felder: **BPM** (TBPM/BPM), **Tonart** (TKE
 **Gruppierung** sowie Jahr, Titel, Interpret, Album, Genre und Dauer (z. B. von **bpm-tunes**).
 In der Spalte **Kommentar** steht danach nur noch deine eigene Notiz, ohne den Mixed-In-Key-Teil.
 
-**Werte ändern:** BPM, Key, Energy und Kommentar lassen sich direkt in der Zelle ändern: Zelle anklicken, dann
-**F2** drücken oder einfach lostippen, mit Enter übernehmen. (Ein Doppelklick spielt den Titel ab.) Das speichert das
+**BPM, Key und Energy sind schreibgeschützt.** Sie stehen immer genau so da, wie Mixed In Key bzw. die Datei sie
+liefert, und lassen sich im Programm nicht verändern. Soll ein Wert anders sein, analysiert man den Titel
+in Mixed In Key neu.
+
+**Kommentar:** Ab Werk ist auch der Kommentar schreibgeschützt. Wer eigene Notizen eintragen möchte, schaltet das per
+**Rechtsklick in der Titelliste › „Kommentar bearbeiten erlauben“** ein. Danach: Zelle anklicken, **F2** drücken oder
+einfach lostippen, mit Enter übernehmen. (Ein Doppelklick spielt den Titel ab.) Die Notiz speichert das Programm nur
+für sich, nie in der Datei. Das speichert das
 Programm **nur in seinen eigenen Daten**, die Musikdatei bleibt unverändert.
 
 ### 4.4 Die Spalten der Titelliste
@@ -276,7 +282,7 @@ Alles, was das Programm speichert, liegt pro Windows-Benutzer in
 
 | Datei | Inhalt |
 |---|---|
-| `meine-daten.json` | eigene Ordner und Playlists, Richtwerte, geänderte Werte, Favoriten, Fenster und Zoom |
+| `meine-daten.json` | eigene Ordner und Playlists, Richtwerte, eigene Notizen (Kommentar), Favoriten, Fenster und Zoom |
 | `meine-daten.bak.json` | automatische Sicherung des vorherigen Stands |
 | `datei-cache.json` | gemerkte Angaben aus den Musikdateien (nur zur Beschleunigung, darf gelöscht werden) |
 | `fehlerprotokoll.txt` | nur vorhanden, wenn einmal ein Fehler aufgetreten ist |
