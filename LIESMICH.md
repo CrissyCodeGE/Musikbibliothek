@@ -78,6 +78,8 @@ Oben in der Leiste:
 - **BPM 110–130**
 - **Energy 4–10** (Energy 1–3 = zu langsam)
 
+Das kleine **„?“** neben den Richtwerten erklärt kurz, was sie und die Markierungen in der Playlist bedeuten.
+
 Titel außerhalb der Richtwerte werden **ausgegraut**, und die Zelle, die nicht passt
 (BPM oder Energy), wird **orange** markiert. So siehst du sofort, *warum* ein Titel herausfällt.
 Die Grenzen kannst du jederzeit ändern und mit dem Haken an- und ausschalten.
@@ -169,6 +171,12 @@ dabei nichts.
 ---
 
 ## 6. Titel in deine Set-Playlists übernehmen
+
+**Spalten:** Rechtsklick auf eine Spaltenüberschrift blendet *Jahr, Kommentar, Album* und *Pfad* ein oder aus.
+Album und Pfad sind ab Werk ausgeblendet, damit die Liste übersichtlich bleibt.
+
+**Willkommen:** Solange links nichts ausgewählt ist, zeigt das Programm die drei Schritte zur ersten Playlist,
+mit dem Knopf „Musikordner wählen …“.
 
 1. Oben eine iTunes-Playlist wählen.
 2. Titel markieren (mehrere mit **Strg** oder **Umschalt**).

@@ -97,6 +97,7 @@ public partial class MainWindow : Window
         _player.Volume = (float)_data.Volume;
         ShuffleToggle.IsChecked = _data.Shuffle;
         CommentColumn.IsReadOnly = !_data.AllowCommentEdit;
+        ApplyColumnVisibility();
         _queue.SetShuffle(_data.Shuffle);
 
         _initializing = false;
@@ -592,10 +593,7 @@ public partial class MainWindow : Window
         if (_loadingText != null && _rows.Count == 0)
             EmptyHint.Text = _loadingText;
         else if (_currentSource == null)
-            EmptyHint.Text = "Links unter „Dieser PC“ einen Ordner mit deiner Musik öffnen –\n" +
-                             "auf dem PC, einer USB-Festplatte oder dem NAS.\n\n" +
-                             "Falls du iTunes nutzt, kannst du oben zusätzlich die iTunes-XML öffnen\n" +
-                             "(iTunes: Datei › Mediathek › Mediathek exportieren …).";
+            EmptyHint.Text = ""; // stattdessen der Willkommens-Bildschirm
         else if (_currentSource is FolderNode { Kind: FolderKind.Favorites })
             EmptyHint.Text = "Hier merkst du dir Ordner, die du oft brauchst – z. B. dein NAS.\n\n" +
                              "Rechtsklick auf „Netzwerk & Favoriten“ › „Netzwerkpfad eingeben …“\n" +
@@ -614,6 +612,7 @@ public partial class MainWindow : Window
         else
             EmptyHint.Text = "";
         EmptyHint.Visibility = EmptyHint.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+        WelcomePanel.Visibility = _currentSource == null ? Visibility.Visible : Visibility.Collapsed;
     }
 
     private void TrackGrid_SelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateStatus();
@@ -919,7 +918,13 @@ public partial class MainWindow : Window
         var rows = SelectedRows();
         var menu = TrackGrid.ContextMenu!;
         menu.Items.Clear();
-        if (rows.Count == 0 || FindParent<DataGridColumnHeader>(e.OriginalSource as DependencyObject) != null)
+        if (FindParent<DataGridColumnHeader>(e.OriginalSource as DependencyObject) != null)
+        {
+            // Rechtsklick auf die Überschriften: Spalten ein- und ausblenden
+            BuildColumnMenu(menu);
+            return;
+        }
+        if (rows.Count == 0)
         {
             e.Handled = true;
             return;

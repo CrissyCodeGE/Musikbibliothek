@@ -40,6 +40,9 @@ public sealed class UserData
     /// wie Mixed In Key ihn geschrieben hat. Wer möchte, schaltet es per Rechtsklick in der Titelliste ein.</summary>
     public bool AllowCommentEdit { get; set; }
 
+    /// <summary>Ausgeblendete Spalten (Rechtsklick auf die Spaltenüberschriften). Ab Werk: Album und Pfad.</summary>
+    public List<string> HiddenColumns { get; set; } = new() { "Album", "Pfad" };
+
     // Fenster & Darstellung (Laptop / großer Monitor)
     public double Zoom { get; set; } = 1.0;
     public string? LastExportFolder { get; set; }

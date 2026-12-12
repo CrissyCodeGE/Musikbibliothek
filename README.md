@@ -54,6 +54,9 @@ Programm nicht von einer großen Firma signiert ist. Dann auf **„Weitere Infor
 
 Läuft auf **Windows 10 und 11**.
 
+Beim ersten Start zeigt ein **Willkommens-Bildschirm** die drei Schritte zur ersten Playlist: Musikordner wählen,
+Playlist anlegen, Titel hineinlegen. Mit dem Knopf **„Musikordner wählen …“** geht es direkt los.
+
 ---
 
 ## 3. Die Oberfläche
@@ -167,6 +170,10 @@ Programm **nur in seinen eigenen Daten**, die Musikdatei bleibt unverändert.
 | **Δ Energy** | Energie-Sprung zum vorherigen Titel (nur in eigenen Playlists) |
 | **Kommentar, Album, Pfad** | vollständiger Kommentar (z. B. `124 - 8A - 6`), Album, Speicherort der Datei |
 
+**Spalten ein- und ausblenden:** Rechtsklick auf eine Spaltenüberschrift. *Jahr, Kommentar, Album* und *Pfad* lassen
+sich dort an- und abhaken. Damit die Liste übersichtlich bleibt, sind **Album und Pfad ab Werk ausgeblendet**.
+„Standard wiederherstellen“ setzt das zurück.
+
 **Sortieren:** Ein Klick auf die Spaltenüberschrift sortiert aufsteigend, ein zweiter absteigend. Ein Pfeil zeigt die
 Richtung. Leere Werte stehen immer unten. Keys werden musikalisch sortiert (1A, 1B, 2A …), nicht alphabetisch.
 Ein Klick auf **#** stellt die Set-Reihenfolge wieder her.
@@ -180,6 +187,7 @@ Ein Klick auf **#** stellt die Set-Reihenfolge wieder her.
 - **Energy-Bereich**, Standard **4–10** (Energy 1–3 ist für den Club meist zu ruhig)
 
 Titel außerhalb der Richtwerte werden **ausgegraut**. Mit „Ausgegraute ausblenden“ verschwinden sie ganz.
+Das kleine **„?“** neben den Richtwerten erklärt kurz, was die Werte und die Markierungen bedeuten.
 Das ist als Lernhilfe gedacht: Man sieht sofort, was ins Set passt.
 
 **In eigenen Playlists** zeigt das Programm zu jedem Übergang:
