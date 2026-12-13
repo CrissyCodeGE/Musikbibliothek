@@ -30,6 +30,7 @@ Diese Werte kommen aus den Musikdateien, meist von **Mixed In Key**. Mixed In Ke
 - **Key** = Tonart im Camelot-System (1A bis 12B)
 - **Energy** = Energie des Titels von 1 (ruhig) bis 10 (sehr energiegeladen)
 - **Kommentar** = der vollständige Text aus der Datei
+Stehen im Kommentar und im BPM-Feld unterschiedliche Werte, gilt immer der **Kommentar von Mixed In Key**.
 Manchmal schreibt Mixed In Key die Werte auch vor den Künstlernamen oder den Titel, z. B. „111 - 2B - 7 - Saint Motel“. Dann zeigt der Musikorganizer bei **Interpret** bzw. **Titel** nur „Saint Motel“ und übernimmt die Werte, falls sie sonst nirgends stehen. Die Datei selbst bleibt unverändert.
 **BPM, Key und Energy kannst du im Programm nicht verändern.** So bleiben sie immer genau so, wie Mixed In Key sie ermittelt hat. Soll ein Wert anders sein, analysiere den Titel in Mixed In Key neu.
 Den **Kommentar** kann man auf Wunsch bearbeiten: Rechtsklick in der Titelliste › „Kommentar bearbeiten erlauben“. Das wird nur im Programm gespeichert, nie in der Datei.

@@ -150,6 +150,9 @@ Der Musikorganizer versteht diese Schreibweisen:
 
 Außerdem liest er die üblichen Tag-Felder: **BPM** (TBPM/BPM), **Tonart** (TKEY/INITIALKEY), **EnergyLevel**, die
 **Gruppierung** sowie Jahr, Titel, Interpret, Album, Genre und Dauer (z. B. von **bpm-tunes**).
+Stehen in Kommentar und BPM-Feld **unterschiedliche** Werte, gilt der **Kommentar von Mixed In Key**. Das BPM-Feld
+kann von einem anderen Programm oder einer älteren Analyse stammen.
+
 In der Spalte **Kommentar** steht der **vollständige Text**, so wie Mixed In Key ihn geschrieben hat, z. B. `124 - 8A - 6`.
 
 Hat Mixed In Key die Werte **vor den Künstlernamen oder den Titel** geschrieben (`111 - 2B - 7 - Saint Motel`), zeigt die

@@ -58,7 +58,8 @@ public static class ITunesLibraryReader
             var mikGrouping = MetadataParser.ParseMixedInKey(grouping);
 
             var bpm = GetLong(d, "BPM");
-            var xmlBpm = bpm is > 0 and < 1000 ? (int?)bpm : (mikComment.Bpm ?? mikGrouping.Bpm);
+            // Mixed In Key im Kommentar hat Vorrang vor dem BPM-Feld von iTunes (das kann von einer älteren Analyse stammen)
+            var xmlBpm = mikComment.Bpm ?? mikGrouping.Bpm ?? (bpm is > 0 and < 1000 ? (int?)bpm : null);
 
             var xmlKey = mikComment.Key.Length > 0 ? mikComment.Key
                        : mikGrouping.Key.Length > 0 ? mikGrouping.Key

@@ -150,7 +150,8 @@ public static partial class AudioFiles
         var mikComment = MetadataParser.ParseMixedInKey(comment);
         var mikGrouping = MetadataParser.ParseMixedInKey(grouping);
 
-        info.Bpm = tagBpm ?? mikComment.Bpm ?? mikGrouping.Bpm;
+        // Mixed In Key im Kommentar hat Vorrang vor dem BPM-Feld (das kann von einer älteren Analyse stammen)
+        info.Bpm = mikComment.Bpm ?? mikGrouping.Bpm ?? tagBpm;
 
         var tagKey = MetadataParser.NormalizeKey(initialKey);
         info.Key = mikComment.Key.Length > 0 ? mikComment.Key
