@@ -100,6 +100,7 @@ Playlist anlegen, Titel hineinlegen. Mit dem Knopf **„Musikordner wählen …�
 
 - **Dieser PC** zeigt den Windows-Ordner **Musik** und alle **Laufwerke**: Festplatten, USB-Sticks und -Platten
   sowie verbundene **Netzlaufwerke** (z. B. ein NAS als Laufwerk `Z:`).
+- Ist eine iTunes-Bibliothek geladen, startet **Dieser PC** zugeklappt, damit es nicht stört. Ein Klick auf den Pfeil öffnet es.
 - Über den kleinen Pfeil klappt man **Ordner und Unterordner** auf. Die Unterordner werden erst beim Aufklappen gelesen,
   deshalb geht das auch bei sehr großen Sammlungen schnell.
 - **Ordner anklicken:** Rechts erscheinen alle Musikdateien darin. Erkannt werden **MP3, FLAC, WAV, AIFF,
@@ -148,6 +149,10 @@ Der Musikorganizer versteht diese Schreibweisen:
 Außerdem liest er die üblichen Tag-Felder: **BPM** (TBPM/BPM), **Tonart** (TKEY/INITIALKEY), **EnergyLevel**, die
 **Gruppierung** sowie Jahr, Titel, Interpret, Album, Genre und Dauer (z. B. von **bpm-tunes**).
 In der Spalte **Kommentar** steht der **vollständige Text**, so wie Mixed In Key ihn geschrieben hat, z. B. `124 - 8A - 6`.
+
+Hat Mixed In Key die Werte **vor den Künstlernamen** geschrieben (`111 - 2B - 7 - Saint Motel`), zeigt die Spalte
+**Interpret** nur `Saint Motel`. Fehlen BPM, Key oder Energy sonst in der Datei, werden sie von dort übernommen.
+Steht nur `119 - 5A - 6` da, wird der Albumkünstler bzw. der Name aus dem Dateinamen gezeigt. Die Datei bleibt unverändert.
 
 **BPM, Key und Energy sind schreibgeschützt.** Sie stehen immer genau so da, wie Mixed In Key bzw. die Datei sie
 liefert, und lassen sich im Programm nicht verändern. Soll ein Wert anders sein, analysiert man den Titel

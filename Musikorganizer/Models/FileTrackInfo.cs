@@ -23,6 +23,6 @@ public sealed class FileTrackInfo
 
     /// <summary>Stand des Leseverfahrens. Ändert es sich, werden gemerkte Angaben neu gelesen.</summary>
     public int Version { get; set; }
-    public const int CurrentVersion = 2; // 2: Kommentar vollständig statt ohne Mixed-In-Key-Teil
+    public const int CurrentVersion = 3; // 2: Kommentar vollständig; 3: Mixed-In-Key-Werte im Künstlerfeld erkannt
     public long Size { get; set; }
 }

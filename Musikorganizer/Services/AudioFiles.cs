@@ -95,7 +95,7 @@ public static partial class AudioFiles
             Size = SafeLength(file),
         };
 
-        string grouping = "", initialKey = "", energyField = "";
+        string grouping = "", initialKey = "", energyField = "", albumArtist = "";
         var comments = new List<string>();
         int? tagBpm = null;
         try
@@ -103,6 +103,7 @@ public static partial class AudioFiles
             using var tf = TagLib.File.Create(new ReadOnlyFile(file.FullName));
             var tag = tf.Tag;
             info.Artist = Clean(tag.FirstPerformer ?? tag.FirstAlbumArtist);
+            albumArtist = Clean(tag.FirstAlbumArtist);
             info.Title = Clean(tag.Title);
             info.Album = Clean(tag.Album);
             info.Genre = Clean(tag.FirstGenre);
@@ -160,6 +161,17 @@ public static partial class AudioFiles
         int? fieldEnergy = int.TryParse(energyField, out var fe) && fe is >= 1 and <= 10 ? fe : null;
         info.Energy = mikComment.Energy ?? mikGrouping.Energy ?? fieldEnergy ?? MetadataParser.ExtractEnergy(comment, grouping);
         info.Comment = MetadataParser.OneLine(comment); // vollständiger Text, z. B. "124 - 8A - 6"
+
+        // Mixed In Key im Künstlerfeld ("111 - 2B - 7 - Saint Motel"): nur den Namen anzeigen,
+        // die Werte dienen als Ersatz, falls sie sonst nirgends in der Datei stehen.
+        var mikArtist = MetadataParser.SplitArtist(info.Artist);
+        if (mikArtist.Found)
+        {
+            info.Artist = mikArtist.Artist.Length > 0 ? mikArtist.Artist : albumArtist;
+            info.Bpm ??= mikArtist.Bpm;
+            if (info.Key.Length == 0) info.Key = mikArtist.Key;
+            info.Energy ??= mikArtist.Energy;
+        }
 
         if (info.Title.Length == 0 || info.Artist.Length == 0)
         {

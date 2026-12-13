@@ -107,7 +107,11 @@ public partial class MainWindow : Window
         ShowView(null);
 
         if (!string.IsNullOrEmpty(_data.LastXmlPath) && File.Exists(_data.LastXmlPath))
+        {
+            // Wer iTunes nutzt, braucht den Ordner-Browser selten: "Dieser PC" startet zugeklappt.
+            _pcNode.IsExpanded = false;
             await LoadLibraryAsync(_data.LastXmlPath);
+        }
         else
             ShowMessage("Links unter „Dieser PC“ einen Ordner mit deiner Musik öffnen – oder oben die iTunes-XML laden, falls du iTunes nutzt.");
     }

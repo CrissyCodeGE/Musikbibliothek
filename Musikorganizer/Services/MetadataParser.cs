@@ -122,14 +122,36 @@ public static partial class MetadataParser
         return new TagInfo(bpm, key, energy, text[consumed..].Trim(), true);
     }
 
-    /// <summary>
-    /// Entfernt den Mixed-In-Key-Teil ("8A - Energy 6 - ") aus dem Kommentar,
-    /// damit die Kommentar-Spalte nur echte Notizen zeigt.
-    /// </summary>
     /// <summary>Kommentar in eine Zeile bringen (Zeilenumbrüche → Leerzeichen).</summary>
     public static string OneLine(string? text)
         => string.Join(' ', (text ?? "").Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
 
+    // Mixed In Key kann die Werte vor den Künstlernamen schreiben: "111 - 2B - 7 - Saint Motel"
+    [GeneratedRegex(@"^\s*(\d{2,3})(?:[.,]\d+)?\s*-\s*(1[0-2]|0?[1-9])\s?([ABab])\s*-\s*(10|[1-9])\s*(?:-\s*(.*?))?\s*$")]
+    private static partial Regex ArtistPrefixRegex();
+
+    public readonly record struct ArtistInfo(string Artist, int? Bpm, string Key, int? Energy, bool Found);
+
+    /// <summary>
+    /// "111 - 2B - 7 - Saint Motel" → Künstler "Saint Motel", BPM 111, Key 2B, Energy 7.
+    /// Nur für die Anzeige: Die Datei selbst wird nicht verändert.
+    /// Steht kein Name dahinter ("119 - 5A - 6"), ist Artist leer.
+    /// </summary>
+    public static ArtistInfo SplitArtist(string? artist)
+    {
+        var a = artist ?? "";
+        var m = ArtistPrefixRegex().Match(a);
+        if (!m.Success) return new ArtistInfo(a, null, "", null, false);
+        int bpm = int.Parse(m.Groups[1].Value);
+        if (bpm < 40) return new ArtistInfo(a, null, "", null, false);
+        var key = int.Parse(m.Groups[2].Value) + m.Groups[3].Value.ToUpperInvariant();
+        return new ArtistInfo(m.Groups[5].Success ? m.Groups[5].Value.Trim() : "", bpm, key, int.Parse(m.Groups[4].Value), true);
+    }
+
+    /// <summary>
+    /// Entfernt den Mixed-In-Key-Teil ("8A - Energy 6 - ") aus dem Kommentar,
+    /// damit die Kommentar-Spalte nur echte Notizen zeigt.
+    /// </summary>
     public static string CleanComment(string? comment)
     {
         if (string.IsNullOrWhiteSpace(comment)) return "";

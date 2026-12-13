@@ -59,6 +59,7 @@ Das Programm liest daraus automatisch:
 | Key | Camelot aus dem Kommentar (`Am` wird automatisch zu `8A`) |
 | Energy | Zahl 1–10 aus dem Kommentar (auch `Energy 6` wird erkannt) |
 | Kommentar | der **vollständige** Text von Mixed In Key, z. B. `124 - 8A - 6` |
+| Interpret | steht dort `111 - 2B - 7 - Saint Motel`, wird nur **Saint Motel** gezeigt (Werte dienen als Ersatz) |
 | Jahr, Titel, Interpret, Dauer | aus iTunes (z. B. von bpm-tunes gepflegt) |
 
 **BPM, Key und Energy sind schreibgeschützt.** Sie kommen immer genau so, wie Mixed In Key sie in die Datei
