@@ -150,8 +150,8 @@ Außerdem liest er die üblichen Tag-Felder: **BPM** (TBPM/BPM), **Tonart** (TKE
 **Gruppierung** sowie Jahr, Titel, Interpret, Album, Genre und Dauer (z. B. von **bpm-tunes**).
 In der Spalte **Kommentar** steht der **vollständige Text**, so wie Mixed In Key ihn geschrieben hat, z. B. `124 - 8A - 6`.
 
-Hat Mixed In Key die Werte **vor den Künstlernamen** geschrieben (`111 - 2B - 7 - Saint Motel`), zeigt die Spalte
-**Interpret** nur `Saint Motel`. Fehlen BPM, Key oder Energy sonst in der Datei, werden sie von dort übernommen.
+Hat Mixed In Key die Werte **vor den Künstlernamen oder den Titel** geschrieben (`111 - 2B - 7 - Saint Motel`), zeigt die
+Spalte **Interpret** bzw. **Titel** nur `Saint Motel`. Fehlen BPM, Key oder Energy sonst in der Datei, werden sie von dort übernommen.
 Steht nur `119 - 5A - 6` da, wird der Albumkünstler bzw. der Name aus dem Dateinamen gezeigt. Die Datei bleibt unverändert.
 
 **BPM, Key und Energy sind schreibgeschützt.** Sie stehen immer genau so da, wie Mixed In Key bzw. die Datei sie

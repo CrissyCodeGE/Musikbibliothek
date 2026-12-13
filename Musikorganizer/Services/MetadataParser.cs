@@ -134,6 +134,7 @@ public static partial class MetadataParser
 
     /// <summary>
     /// "111 - 2B - 7 - Saint Motel" → Künstler "Saint Motel", BPM 111, Key 2B, Energy 7.
+    /// Wird genauso für den Titel benutzt ("111 - 2B - 7 - Cold Cold Man").
     /// Nur für die Anzeige: Die Datei selbst wird nicht verändert.
     /// Steht kein Name dahinter ("119 - 5A - 6"), ist Artist leer.
     /// </summary>

@@ -76,6 +76,16 @@ public static class ITunesLibraryReader
                 if (xmlKey.Length == 0) xmlKey = mikArtist.Key;
                 xmlEnergy ??= mikArtist.Energy;
             }
+            // dasselbe vor dem Titel ("111 - 2B - 7 - Cold Cold Man")
+            var title = GetString(d, "Name");
+            var mikTitle = MetadataParser.SplitArtist(title);
+            if (mikTitle.Found && mikTitle.Artist.Length > 0)
+            {
+                title = mikTitle.Artist;
+                xmlBpm ??= mikTitle.Bpm;
+                if (xmlKey.Length == 0) xmlKey = mikTitle.Key;
+                xmlEnergy ??= mikTitle.Energy;
+            }
 
             // Kommentar-Spalte: der vollständige Text, so wie Mixed In Key ihn geschrieben hat (z. B. "124 - 8A - 6")
             var cleanComment = MetadataParser.OneLine(comment);
@@ -86,7 +96,7 @@ public static class ITunesLibraryReader
                 TrackId = (int)(GetLong(d, "Track ID") ?? 0),
                 PersistentId = GetString(d, "Persistent ID"),
                 Artist = artist,
-                Title = GetString(d, "Name"),
+                Title = title,
                 Album = GetString(d, "Album"),
                 Genre = GetString(d, "Genre"),
                 Year = year is > 0 and < 3000 ? (int?)year : null,

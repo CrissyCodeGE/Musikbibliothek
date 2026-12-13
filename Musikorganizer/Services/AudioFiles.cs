@@ -172,6 +172,15 @@ public static partial class AudioFiles
             if (info.Key.Length == 0) info.Key = mikArtist.Key;
             info.Energy ??= mikArtist.Energy;
         }
+        // dasselbe vor dem Titel ("111 - 2B - 7 - Cold Cold Man")
+        var mikTitle = MetadataParser.SplitArtist(info.Title);
+        if (mikTitle.Found)
+        {
+            info.Title = mikTitle.Artist;
+            info.Bpm ??= mikTitle.Bpm;
+            if (info.Key.Length == 0) info.Key = mikTitle.Key;
+            info.Energy ??= mikTitle.Energy;
+        }
 
         if (info.Title.Length == 0 || info.Artist.Length == 0)
         {
