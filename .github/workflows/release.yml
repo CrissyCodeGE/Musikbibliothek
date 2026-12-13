@@ -1,0 +1,45 @@
+# Baut die Windows-Version und hängt sie automatisch an jeden veröffentlichten Release.
+# Ablauf: Auf GitHub einen Release anlegen (ohne Datei) -> nach ein paar Minuten
+# erscheint dort "Musikorganizer-Windows.zip" zum Herunterladen.
+name: Windows-Version bauen
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Exe bauen
+        run: >
+          dotnet publish Musikorganizer/Musikorganizer.csproj -c Release -r win-x64
+          --self-contained true -p:PublishSingleFile=true
+          -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
+          -o publish
+
+      - name: ZIP packen
+        shell: pwsh
+        run: Compress-Archive -Path publish/Musikorganizer.exe -DestinationPath Musikorganizer-Windows.zip -Force
+
+      - name: An den Release hängen
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" Musikorganizer-Windows.zip --clobber
+
+      - name: Als Download im Actions-Lauf ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: Musikorganizer-Windows
+          path: publish/Musikorganizer.exe
