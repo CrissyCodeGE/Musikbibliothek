@@ -18,7 +18,24 @@ public static class DarkTitleBar
     private const int DWMWA_CAPTION_COLOR = 35;
     private const int DWMWA_TEXT_COLOR = 36;
 
-    public static void Apply(Window window) => window.SourceInitialized += (_, _) => Update(window);
+    public static void Apply(Window window)
+    {
+        if (window.Icon == null && AppIcon != null) window.Icon = AppIcon;
+        window.SourceInitialized += (_, _) => Update(window);
+    }
+
+    /// <summary>Programm-Icon (Schallplatte mit Camelot-Farben) für Titelleiste und Taskleiste.</summary>
+    private static readonly System.Windows.Media.ImageSource? AppIcon = LoadIcon();
+
+    private static System.Windows.Media.ImageSource? LoadIcon()
+    {
+        try
+        {
+            return System.Windows.Media.Imaging.BitmapFrame.Create(
+                new Uri("pack://application:,,,/Assets/Musikorganizer.ico", UriKind.Absolute));
+        }
+        catch (Exception) { return null; }
+    }
 
     /// <summary>Titelleiste an das aktuelle Design anpassen (auch nach dem Umschalten).</summary>
     public static void Update(Window window)

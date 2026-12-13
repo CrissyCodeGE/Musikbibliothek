@@ -11,13 +11,16 @@
     <AssemblyName>Musikorganizer</AssemblyName>
     <AssemblyTitle>Musikorganizer</AssemblyTitle>
     <Product>Musikorganizer</Product>
-    <Version>0.1.0</Version>
+    <Version>1.1.0</Version>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\Musikorganizer.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- Camelot-Rad (Bild) – fest im Programm eingebaut -->
     <Resource Include="Assets\camelot-wheel.jpg" />
+    <!-- Programm-Icon (Schallplatte mit Camelot-Farben) für Fenster und Taskleiste -->
+    <Resource Include="Assets\Musikorganizer.ico" />
     <!-- Hilfe-Texte (F1) -->
     <Resource Include="Assets\Hilfe.txt" />
   </ItemGroup>

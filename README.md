@@ -1,3 +1,5 @@
+<img src="icon.png" alt="Musikorganizer-Icon" width="96" align="right">
+
 # 🎧 Musikorganizer
 
 **Ein Windows-Programm, mit dem DJs ihre Musik ordnen und gute Sets planen können.**
